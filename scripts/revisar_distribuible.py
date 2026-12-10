@@ -10,7 +10,7 @@ y falla si encuentra:
   - correos electrónicos que no sean de dominios de ejemplo;
   - peticiones a dominios externos en HTML/JS/CSS (salvo enlaces de texto permitidos).
 """
-import pathlib, re, sys, json
+import os, pathlib, re, sys, json
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -29,7 +29,8 @@ PATRONES = {
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 # Recursos externos que el navegador cargaría (scripts, estilos, fuentes, imágenes)
 CARGA_EXTERNA = re.compile(r"""(?:src|href)\s*=\s*["'](https?://[^"']+)["'][^>]*?(?:rel=["']?(?:stylesheet|preload|preconnect|modulepreload|icon)|>)|url\(\s*["']?(https?://[^)"']+)""", re.I)
-ENLACES_OK = ("https://app.connectadona.org",)
+# Enlaces propios permitidos: la aplicación y la URL del propio sitio publicado (enlaces canónicos)
+ENLACES_OK = tuple(u for u in ("https://app.connectadona.org", os.environ.get("SITE_URL", "")) if u)
 
 def main():
     if not SITE.exists():

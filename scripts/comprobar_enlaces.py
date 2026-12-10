@@ -4,10 +4,12 @@
 Complementa la validación de `mkdocs build --strict` con una comprobación sobre el HTML final:
 cada href/src relativo debe apuntar a un fichero existente y cada #ancla a un id de la página.
 """
-import pathlib, re, sys, html
+import os, pathlib, re, sys, html
 from urllib.parse import urlsplit, unquote
 
 SITE = pathlib.Path(__file__).resolve().parents[1] / "site"
+# Las rutas absolutas incluyen la ruta base del sitio publicado (p. ej. /connectadona-docs/ en GitHub Pages)
+BASE = urlsplit(os.environ.get("SITE_URL", "")).path.rstrip("/")
 ATTR = re.compile(r'\s(?:href|src)="([^"]+)"')
 IDS = re.compile(r'\sid="([^"]+)"')
 
@@ -19,7 +21,12 @@ def destino(pagina, url):
     if not ruta:
         f = pagina
     else:
-        f = (pagina.parent / ruta).resolve() if not ruta.startswith("/") else (SITE / ruta.lstrip("/")).resolve()
+        if ruta.startswith("/"):
+            if BASE and (ruta == BASE or ruta.startswith(BASE + "/")):
+                ruta = ruta[len(BASE):] or "/"
+            f = (SITE / ruta.lstrip("/")).resolve()
+        else:
+            f = (pagina.parent / ruta).resolve()
         if f.is_dir() or ruta.endswith("/"):
             f = f / "index.html"
     return f, unquote(partes.fragment)
