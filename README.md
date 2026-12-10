@@ -51,6 +51,7 @@ scripts/portal.sh generar        # solo el build estricto (site/)
 scripts/portal.sh servir-sitio   # sirve site/ en http://127.0.0.1:8765
 scripts/portal.sh probar         # validación funcional con Playwright (con servir-sitio en marcha)
 scripts/portal.sh capturas       # capturas reales del portal en revision/capturas
+scripts/portal.sh imprimir       # PDF de prueba de F03, F04 y F06 en revision/pdf (evidencia interna)
 scripts/portal.sh manifiesto     # regenera el manifiesto tras cambiar docs/
 ```
 
@@ -75,6 +76,21 @@ Para validar los diagramas en local con el Chrome instalado: `CHROME_PATH="/Appl
 4. Valida: `scripts/portal.sh validar`.
 
 No se edita nunca `site/`: lo genera el build.
+
+## Impresión y PDF
+
+Las fichas y los anexos tienen la acción **Imprimir / Guardar PDF**, que abre el diálogo de impresión del navegador. No hay versiones PDF mantenidas aparte: el PDF se genera siempre desde el Markdown publicado, y `.gitignore` excluye los ficheros `*.pdf`.
+
+- **Formato:** A4 vertical con márgenes de 17 × 15 mm. La versión impresa no incluye la navegación, el buscador, los controles de los diagramas ni la propia acción. Las tablas ocupan el ancho completo, repiten su cabecera y no parten filas. El código ajusta las líneas largas y los títulos no quedan solos al final de una página.
+- **Identidad:** la primera página lleva el logotipo y la referencia a la documentación técnica. Cada página lleva en la cabecera «ConnectaDona · Documentación técnica» y el título de la ficha, y en el pie la URL de referencia (cuando el sitio se genera con `SITE_URL`) y «Página N de M».
+- **Diagramas:** se imprime el SVG pregenerado de cada diagrama, no el render asíncrono de Mermaid. Así se imprime siempre completo y nunca como código fuente. El diagrama solo se reduce si excede la página. Cuando en vertical su texto quedaría demasiado pequeño, el diagrama pasa a una página A4 horizontal junto con su título, el párrafo que lo presenta y su pie. Los diagramas originales no se modifican.
+
+Limitaciones del navegador:
+
+- **Cabecera, pie y páginas horizontales.** Usan las cajas de margen y las páginas con nombre de CSS (`@page`), que funcionan en Chrome y Edge recientes. En Firefox y Safari el contenido se imprime igual, pero sin cabecera, sin pie con numeración y con todos los diagramas en vertical.
+- **Encabezados del navegador.** Si en el diálogo de impresión están activados los «Encabezados y pies de página» del propio navegador, se superponen a los del portal. Conviene desactivarlos.
+- **Orientación.** El tamaño A4 vertical está fijado por la hoja de estilos, así que el diálogo no ofrece cambiar la orientación.
+- **Diagramas más densos.** Algunos, como el de recurso social y tablas asociadas de F04, no ganan lo suficiente en horizontal y se imprimen en vertical con el texto pequeño. Al ser vectoriales, se leen ampliando el PDF; el SVG enlazado en cada pie de figura es la referencia a tamaño completo.
 
 ## Publicación
 

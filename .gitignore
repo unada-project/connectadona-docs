@@ -10,6 +10,9 @@ site/
 # Resultados locales de validación y capturas de revisión
 revision/
 
+# Los PDF se generan desde el navegador: nunca se versionan
+*.pdf
+
 # Sistema operativo y editores
 .DS_Store
 ._*

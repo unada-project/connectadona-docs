@@ -98,7 +98,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
 | `docs/assets/javascripts/mermaid-tema.js` | 2.5 KB | `5ea5414e8452b38f` |
-| `docs/assets/javascripts/portal.js` | 8.0 KB | `7965dfd4ec4e05ad` |
+| `docs/assets/javascripts/portal.js` | 9.8 KB | `514b65c061db096f` |
 | `docs/assets/javascripts/vendor/LICENSE-mermaid.txt` | 1.1 KB | `ec9fb67dcb25eccc` |
 | `docs/assets/javascripts/vendor/mermaid.min.js` | 3488.9 KB | `581ed7d74bd9048d` |
 
@@ -118,7 +118,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
-| `docs/assets/stylesheets/portal.css` | 25.2 KB | `46bf320568ff62e6` |
+| `docs/assets/stylesheets/portal.css` | 26.0 KB | `a48a5414e26e0c90` |
 
 ## fichas
 

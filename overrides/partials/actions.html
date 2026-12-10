@@ -1,0 +1,22 @@
+{#- Acciones de página. Añade «Imprimir / Guardar PDF» en las fichas y los anexos
+    (impresión nativa del navegador; el Markdown sigue siendo la única fuente). -#}
+{% if page.url.startswith("fichas/") or page.url.startswith("anexos/") %}
+  <button type="button" class="md-content__button cd-print" data-cd-print
+          title="Imprimir o guardar como PDF" aria-label="Imprimir o guardar como PDF">
+    {% include ".icons/material/printer-outline.svg" %}
+    <span>Imprimir / Guardar PDF</span>
+  </button>
+  <div class="cd-print-brand" aria-hidden="true">
+    <img src="{{ 'assets/branding/favicon.svg' | url }}" alt="" width="18" height="18">
+    <span>ConnectaDona · Documentación técnica</span>
+    <span class="cd-print-brand__sub">Arquitectura, capacidades e interoperabilidad</span>
+  </div>
+{% endif %}
+{% if page.edit_url %}
+  {% if "content.action.edit" in features %}
+    <a href="{{ page.edit_url }}" title="{{ lang.t('action.edit') }}" class="md-content__button md-icon" rel="edit">
+      {% set icon = config.theme.icon.edit or "material/file-edit-outline" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </a>
+  {% endif %}
+{% endif %}

@@ -12,4 +12,17 @@
   {%- if not config.extra.indexable or config.extra.indexable == "false" %}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
+  {%- if page and page.url and (page.url.startswith("fichas/") or page.url.startswith("anexos/")) %}
+  {#- Cabecera y pie de las páginas impresas (cajas de margen de @page). -#}
+  {%- set cd_title = page.title | replace("\\", "") | replace('"', "'") %}
+  {%- set cd_url = page.canonical_url or "" %}
+  <style>
+    @media print {
+      @page { @top-right { content: "{{ cd_title }}"; } }
+      {%- if cd_url %}
+      @page { @bottom-left { content: "{{ cd_url | replace('https://', '') }}"; } }
+      {%- endif %}
+    }
+  </style>
+  {%- endif %}
 {% endblock %}

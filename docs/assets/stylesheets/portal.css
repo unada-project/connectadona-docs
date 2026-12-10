@@ -280,8 +280,6 @@ body { -webkit-font-smoothing: antialiased; }
   .md-typeset h1 { font-size: 1.4rem; }
 }
 
-/* Impresión: sin controles */
-@media print { .cd-figure-tools { display: none; } }
 
 /* ─── Pie ─── */
 .md-footer { background-color: var(--cd-plum-deep); }
@@ -396,3 +394,106 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* Código: las líneas largas (URL de peticiones) parten línea en lugar de quedar bajo el botón de copiar */
 .md-typeset pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ─── Acción «Imprimir / Guardar PDF» (fichas y anexos) ─── */
+.md-typeset .cd-print {
+  display: inline-flex; align-items: center; gap: .35rem; float: right;
+  margin: .3rem 0 .6rem 1rem; padding: .25rem .6rem;
+  font: inherit; font-size: .64rem; font-weight: 700; line-height: 1.4;
+  color: var(--cd-plum); background: transparent;
+  border: 1px solid var(--cd-line); border-radius: 5px; cursor: pointer;
+}
+.md-typeset .cd-print svg { width: .95rem; height: .95rem; fill: currentColor; }
+.md-typeset .cd-print:hover { border-color: var(--cd-plum); }
+.cd-print-brand, .cd-print-diagram { display: none; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .cd-print span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .md-typeset .cd-print { padding: .35rem; }
+}
+
+/* ─── Impresión y PDF (A4) ─── */
+@page {
+  size: A4;
+  margin: 17mm 15mm 17mm 15mm;
+  @top-left { content: "ConnectaDona · Documentación técnica"; font: 600 7.5pt "Atkinson Hyperlegible Next", sans-serif; color: #5a2357; }
+  @top-right { font: 7.5pt "Atkinson Hyperlegible Next", sans-serif; color: #5b4a52; }
+  @bottom-left { font: 7pt "Atkinson Hyperlegible Next", sans-serif; color: #7a6a6f; }
+  @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 7.5pt "Atkinson Hyperlegible Next", sans-serif; color: #5b4a52; }
+}
+
+/* Página horizontal para los diagramas muy anchos (páginas con nombre de CSS) */
+@page cd-horizontal { size: A4 landscape; }
+
+@media print {
+  html, body { background: #fff !important; font-size: 100%; }
+  html { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body, .md-main, .md-container { background: #fff !important; }
+
+  /* Fuera del papel: navegación, buscador, cabecera, pie y controles */
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top, .md-search, .md-dialog, .md-skip,
+  .md-banner, .md-announce, .md-source-file, .md-content__button, .cd-print, .cd-figure-tools,
+  .cd-lightbox, .md-clipboard, .md-code__nav, .md-code__button, .md-typeset .headerlink { display: none !important; }
+
+  .md-main__inner { margin: 0 !important; max-width: none !important; }
+  .md-grid { max-width: none !important; margin: 0 !important; }
+  .md-content { max-width: none !important; margin: 0 !important; }
+  .md-content__inner { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .md-content__inner::before { display: none !important; }
+
+  /* Identidad en la primera página */
+  .cd-print-brand {
+    display: flex !important; align-items: center; gap: 6pt; flex-wrap: wrap;
+    margin: 0 0 10pt; padding-bottom: 6pt; border-bottom: 1.5pt solid #5a2357;
+    font-size: 8pt; font-weight: 700; color: #5a2357; letter-spacing: .02em;
+  }
+  .cd-print-brand img { width: 13pt; height: 13pt; }
+  .cd-print-brand__sub { font-weight: 400; color: #5b4a52; }
+  .cd-print-brand__sub::before { content: "· "; }
+
+  /* Texto y jerarquía */
+  .md-typeset { font-size: 9.5pt; line-height: 1.5; color: #2e2230; orphans: 3; widows: 3; }
+  .md-typeset h1 { font-size: 19pt; margin: 0 0 10pt; }
+  .md-typeset h2 { font-size: 13.5pt; margin-top: 16pt; padding-top: 7pt; }
+  .md-typeset h3 { font-size: 11pt; margin-top: 12pt; }
+  .md-typeset h4 { font-size: 10pt; }
+  .md-typeset :is(h1, h2, h3, h4) { break-after: avoid; break-inside: avoid; }
+  /* Que un título no quede solo al final de página: arrastra con él el primer bloque siguiente */
+  .md-typeset :is(h2, h3, h4) + :is(p, ul, ol) { break-before: avoid; }
+  .md-typeset p, .md-typeset li { orphans: 3; widows: 3; }
+  .md-typeset a { color: #5a2357; text-decoration: none; }
+
+  /* Tablas: anchura completa, sin desplazamiento, cabecera repetida y filas enteras */
+  .md-typeset__scrollwrap, .md-typeset__table { overflow: visible !important; display: block !important; margin: 8pt 0 !important; }
+  .md-typeset table:not([class]) { display: table !important; width: 100% !important; font-size: 8pt; border-radius: 0; table-layout: auto; }
+  .md-typeset table:not([class]) :is(td, th) { padding: 3.5pt 5pt; line-height: 1.38; overflow-wrap: anywhere; }
+  .md-typeset table:not([class]) code { word-break: break-word; overflow-wrap: anywhere; }
+  .md-typeset thead { display: table-header-group; }
+  .md-typeset tr { break-inside: avoid; }
+
+  /* Código legible y sin desbordar */
+  .md-typeset pre { break-inside: auto; }
+  .md-typeset pre > code { white-space: pre-wrap !important; overflow: visible !important; overflow-wrap: anywhere; font-size: 7.5pt; padding: 6pt 8pt !important; background: #f6f1ea !important; }
+  .md-typeset code { font-size: .88em; }
+
+  /* Capturas */
+  .md-typeset p > img {
+    max-width: 100% !important; max-height: 115mm; width: auto; height: auto; margin: 8pt auto 3pt;
+    box-shadow: none; border: .5pt solid #e4dbd0; break-inside: avoid;
+  }
+
+  /* Diagramas: SVG pregenerado, completo y escalado solo cuando excede la página */
+  .md-typeset .mermaid, .md-typeset pre.mermaid { display: none !important; }
+  .cd-print-diagram { display: block !important; margin: 8pt 0 3pt; text-align: center; break-inside: avoid; }
+  .cd-print-diagram img { display: inline-block; max-width: 100%; max-height: 225mm; width: auto; height: auto; }
+  .md-typeset p.cd-caption { font-size: 7.5pt; margin: 2pt 0 10pt; break-before: avoid; }
+  /* Chromium maqueta todas las páginas con el ancho de la primera: el diagrama horizontal fija su
+     tamaño en milímetros para aprovechar el ancho de la página apaisada (A4: 297 mm − márgenes). */
+  .cd-print-diagram--horizontal, .md-typeset .cd-print-horizontal { page: cd-horizontal; }
+  .cd-print-diagram--horizontal { text-align: left; }
+  .cd-print-diagram--horizontal img { display: block; width: var(--cd-print-w, 265mm); height: var(--cd-print-h, 135mm); max-width: none; max-height: none; object-fit: contain; }
+  /* El párrafo que presenta un diagrama viaja con él */
+  .md-typeset p:has(+ .cd-figure-tools), .md-typeset p:has(+ .mermaid) { break-after: avoid; }
+
+  /* Sin páginas en blanco por elementos ocultos o márgenes finales */
+  .md-content__inner > :last-child { margin-bottom: 0 !important; }
+}

@@ -3,6 +3,8 @@
    - Capturas: ampliación en un visor.
    - Diagramas Mermaid: botones «Ampliar» y «Descargar SVG», que usan el SVG pregenerado
      del mismo diagrama (assets/diagrams/<nombre>.svg, citado en el pie de la figura).
+   - Impresión: «Imprimir / Guardar PDF» abre el diálogo nativo del navegador. Para el papel, cada
+     diagrama se imprime con su SVG pregenerado, ya completo, en lugar del render asíncrono de Mermaid.
    Sin dependencias externas. */
 (function () {
   "use strict";
@@ -136,8 +138,82 @@
     });
   }
 
+  // Impresión: copia de cada diagrama con su SVG pregenerado, visible solo en papel.
+  function preparePrint() {
+    var root = document.querySelector(".md-content .md-typeset");
+    if (!root) return;
+    root.querySelectorAll("p.cd-caption").forEach(function (cap) {
+      if (cap.dataset.cdPrint) return;
+      var link = cap.querySelector('a[href$=".svg"]');
+      if (!link || !/\/assets\/diagrams\//.test(link.getAttribute("href"))) return;
+      cap.dataset.cdPrint = "1";
+      var fig = document.createElement("div");
+      fig.className = "cd-print-diagram";
+      fig.setAttribute("aria-hidden", "true");
+      var im = document.createElement("img");
+      im.alt = "";
+      im.loading = "eager";
+      im.decoding = "sync";
+      im.src = link.href;
+      fig.appendChild(im);
+      cap.parentNode.insertBefore(fig, cap);
+      printLayout.push(orient(fig, link.href));
+    });
+  }
+
+  // Diagramas muy anchos: página horizontal si en vertical el texto quedaría demasiado pequeño.
+  // Área útil aproximada del A4 con los márgenes del portal, en píxeles CSS (96 ppp).
+  var printLayout = [];
+  function orient(fig, src) {
+    return fetch(src).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(t);
+      if (!m) return;
+      var w = parseFloat(m[1]), h = parseFloat(m[2]);
+      var vertical = Math.min(1, 680 / w, 850 / h);
+      var horizontal = Math.min(1, 1000 / w, 510 / h);
+      if (vertical < 0.45 && horizontal >= vertical * 1.25) {
+        fig.classList.add("cd-print-diagram--horizontal");
+        // Tamaño exacto en milímetros dentro del área apaisada (265 × 135 mm), sin huecos.
+        var hMm = Math.min(135, 265 * h / w);
+        fig.style.setProperty("--cd-print-w", (hMm * w / h).toFixed(1) + "mm");
+        fig.style.setProperty("--cd-print-h", hMm.toFixed(1) + "mm");
+        var cap = fig.nextElementSibling;
+        if (cap) cap.classList.add("cd-print-horizontal");
+        // El párrafo que presenta el diagrama, y su título si lo precede, pasan con él a la página horizontal.
+        var prev = fig.previousElementSibling;
+        while (prev && (prev.classList.contains("cd-figure-tools") || prev.classList.contains("mermaid"))) prev = prev.previousElementSibling;
+        if (prev && prev.tagName === "P" && !prev.classList.contains("cd-caption")) {
+          prev.classList.add("cd-print-horizontal");
+          var h = prev.previousElementSibling;
+          if (h && /^H[2-4]$/.test(h.tagName)) h.classList.add("cd-print-horizontal");
+        }
+      }
+    }).catch(function () {});
+  }
+
+  function printWhenReady() {
+    preparePrint();
+    var imgs = Array.prototype.slice.call(document.querySelectorAll(".md-content img"));
+    var waits = imgs.map(function (im) {
+      if (im.complete && im.naturalWidth) return Promise.resolve();
+      return new Promise(function (ok) {
+        im.addEventListener("load", ok, { once: true });
+        im.addEventListener("error", ok, { once: true });
+      });
+    });
+    var timeout = new Promise(function (ok) { setTimeout(ok, 4000); });
+    Promise.race([Promise.all(waits.concat(printLayout)), timeout]).then(function () { window.print(); });
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-cd-print]");
+    if (b) { e.preventDefault(); printWhenReady(); }
+  });
+  window.addEventListener("beforeprint", preparePrint);
+
   function run() {
     enhance();
+    preparePrint();
     // Material sustituye cada bloque Mermaid por su diagrama de forma asíncrona.
     var root = document.querySelector(".md-content");
     if (root && "MutationObserver" in window) {
