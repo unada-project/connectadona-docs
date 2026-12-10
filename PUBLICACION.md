@@ -19,6 +19,8 @@ Si una validación falla, no se publica nada.
 
 ## Primera publicación (requiere aprobación expresa)
 
+> Completada el 10 de diciembre de 2026: el repositorio es público, Pages publica desde GitHub Actions y `PUBLICACION_APROBADA` vale `true`. Siguen pendientes los revisores obligatorios y la protección de `main` (pasos 4 y 5).
+
 1. Configura en este repositorio una identidad de autor que no exponga datos personales (por ejemplo, la dirección *noreply* de GitHub: `git config user.email "<id>+<usuario>@users.noreply.github.com"`) y comprueba el autor antes del primer *push*: el historial de un repositorio público es visible de forma permanente.
 2. Crea el repositorio `connectadona-docs` en la organización y sube la rama `main`.
 3. En *Settings → Pages*, elige **Source: GitHub Actions**.
@@ -31,7 +33,7 @@ Si una validación falla, no se publica nada.
 
 ## Publicar cambios
 
-1. Rama de trabajo → cambios en `docs/` → `scripts/portal.sh manifiesto` → `scripts/portal.sh validar`.
+1. Rama de trabajo → cambios en `docs/` → `scripts/portal.sh diagramas` si cambió algún diagrama, o `scripts/portal.sh manifiesto` → `scripts/portal.sh validar`.
 2. *Pull request* a `main`: la CI valida.
 3. Al integrar en `main`, la CI vuelve a validar y publica.
 

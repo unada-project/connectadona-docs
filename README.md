@@ -23,7 +23,8 @@ connectadona-docs/
 ├── mkdocs.yml
 ├── requirements.txt         # Dependencias Python fijadas
 ├── MANIFIESTO.md            # Ficheros autorizados de docs/ con su huella
-└── manifiesto.sha256
+├── manifiesto.sha256
+└── diagramas.sha256         # Huella de la fuente con la que se generó cada SVG
 ```
 
 ## Tecnologías
@@ -43,8 +44,10 @@ Todas las versiones están fijadas en `requirements.txt` y `tests/package-lock.j
 
 ## Comandos
 
+Requisitos: Python 3.12 (`python3.12` en el `PATH`) y Node.js 22 o posterior. `instalar` crea `.venv`, instala las dependencias de `tests/` y el Chromium de Playwright, que también usan las validaciones de Mermaid.
+
 ```bash
-scripts/portal.sh instalar       # entorno virtual .venv y dependencias de las pruebas
+scripts/portal.sh instalar       # entorno virtual .venv, dependencias de las pruebas y Chromium
 scripts/portal.sh servir         # portal en local con recarga: http://127.0.0.1:8000
 scripts/portal.sh validar        # integridad, Mermaid, build estricto, enlaces y contenido distribuible
 scripts/portal.sh generar        # solo el build estricto (site/)
@@ -52,30 +55,32 @@ scripts/portal.sh servir-sitio   # sirve site/ en http://127.0.0.1:8765
 scripts/portal.sh probar         # validación funcional con Playwright (con servir-sitio en marcha)
 scripts/portal.sh capturas       # capturas reales del portal en revision/capturas
 scripts/portal.sh imprimir       # PDF de prueba de F03, F04 y F06 en revision/pdf (evidencia interna)
+scripts/portal.sh diagramas      # sincroniza los diagramas de las fichas, regenera sus SVG y el manifiesto
 scripts/portal.sh manifiesto     # regenera el manifiesto tras cambiar docs/
 ```
 
-Para validar los diagramas en local con el Chrome instalado: `CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" scripts/portal.sh validar`.
+Para usar otro navegador en las validaciones de Mermaid, define `CHROME_PATH` con su ruta.
 
 ### Qué comprueba cada validación
 
 | Script | Comprobación |
 |---|---|
 | `scripts/integridad.py verificar` | Los ficheros de `docs/` coinciden exactamente con el manifiesto (sin cambios, ausencias ni ficheros no autorizados, ni artefactos del sistema operativo) |
-| `scripts/comprobar_mermaid.py --render` | Cada bloque Mermaid de las fichas es idéntico a su `.mmd`, cada `.mmd` tiene su SVG y todos se generan sin errores con Mermaid CLI. Con `--actualizar` regenera los SVG |
+| `scripts/comprobar_mermaid.py --render` | Cada bloque Mermaid de las fichas es idéntico a su `.mmd`. Cada SVG se generó desde la versión actual de su `.mmd`, según la huella de `diagramas.sha256`. Todos los diagramas se generan sin errores de sintaxis con Mermaid CLI |
 | `mkdocs build --strict` | Enlaces, anclas y navegación del contenido; cualquier aviso detiene el build |
 | `scripts/comprobar_enlaces.py` | Enlaces y anclas del HTML generado |
 | `scripts/revisar_distribuible.py` | Revisión de confidencialidad del sitio generado, incluidos el índice del buscador, los SVG, el JavaScript y las imágenes: ficheros no autorizados, referencias internas, rutas locales, credenciales, correos no ficticios, identificadores de infraestructura y recursos externos |
-| `tests/validar-portal.mjs` | Carga de todas las páginas, errores JavaScript, recursos externos, diagramas renderizados, índice de contenidos, buscador, visor ampliado por teclado, descargas de SVG, anexos no publicados, salto al contenido y ausencia de desbordamiento en móvil |
+| `tests/validar-portal.mjs` | Carga de todas las páginas, errores JavaScript, recursos externos, diagramas renderizados, índice de contenidos, buscador, visor ampliado por teclado, descargas de SVG, anexos no publicados, salto al contenido, ausencia de desbordamiento en móvil, portada, impresión y enlace al entorno de demostración |
 
 ## Edición del contenido
 
-1. Edita el Markdown en `docs/`. Para un diagrama, edita su fuente en `docs/assets/diagrams/<nombre>.mmd` y copia el mismo contenido en el bloque `mermaid` que sigue a `<!-- diagrama: <nombre> -->` en la ficha.
-2. Regenera los SVG si cambió algún diagrama: `.venv/bin/python scripts/comprobar_mermaid.py --render --actualizar`.
-3. Regenera el manifiesto: `scripts/portal.sh manifiesto`.
-4. Valida: `scripts/portal.sh validar`.
+El Markdown de `docs/` es la única fuente. `site/` lo genera el build, no se versiona y no se edita nunca.
 
-No se edita nunca `site/`: lo genera el build.
+1. Arranca el portal con `scripts/portal.sh servir`: cada cambio guardado se ve al momento en http://127.0.0.1:8000.
+2. Edita la ficha en `docs/fichas/` (anexos en `docs/anexos/`, portada en `docs/index.md` y `overrides/home.html`).
+3. **Diagramas.** Edita el bloque `mermaid` que sigue a `<!-- diagrama: <nombre> -->` en la ficha y ejecuta `scripts/portal.sh diagramas`. El comando copia el bloque a `docs/assets/diagrams/<nombre>.mmd`, regenera solo los SVG que cambiaron y actualiza el manifiesto. Para un diagrama nuevo, añade el marcador con un nombre nuevo y ejecuta el mismo comando.
+4. Si cambiaste otros ficheros de `docs/`, regenera el manifiesto con `scripts/portal.sh manifiesto`.
+5. Valida con `scripts/portal.sh validar` y, con `scripts/portal.sh servir-sitio` en marcha, ejecuta `scripts/portal.sh probar`.
 
 ## Impresión y PDF
 
@@ -92,9 +97,13 @@ Limitaciones del navegador:
 - **Orientación.** El tamaño A4 vertical está fijado por la hoja de estilos, así que el diálogo no ofrece cambiar la orientación.
 - **Diagramas más densos.** Algunos, como el de recurso social y tablas asociadas de F04, no ganan lo suficiente en horizontal y se imprimen en vertical con el texto pequeño. Al ser vectoriales, se leen ampliando el PDF; el SVG enlazado en cada pie de figura es la referencia a tamaño completo.
 
-## Publicación
+## Publicación y vuelta atrás
 
-El procedimiento de publicación, la primera activación y la vuelta atrás están en [PUBLICACION.md](PUBLICACION.md).
+- **Publicar:** integra los cambios en `main`. El workflow `.github/workflows/portal.yml` repite todas las validaciones, genera el sitio y lo publica en GitHub Pages. Si una validación falla, no se publica nada. Los *pull requests* solo se validan.
+- **Volver a una versión anterior:** haz `git revert` del cambio e intégralo en `main`, o vuelve a ejecutar en *Actions* el workflow de un commit anterior correcto.
+- **Retirar la publicación:** pon la variable `PUBLICACION_APROBADA` a `false` y despublica el sitio en *Settings → Pages*.
+
+El detalle de cada caso está en [PUBLICACION.md](PUBLICACION.md).
 
 ## Contenido excluido del portal
 
