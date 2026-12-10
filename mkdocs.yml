@@ -34,6 +34,8 @@ extra:
   # Indexación por buscadores: desactivada hasta la aprobación de la publicación (PORTAL_INDEXABLE=true).
   indexable: !ENV [PORTAL_INDEXABLE, false]
   generator: false
+  # Entorno de demostración (stage) enlazado desde la cabecera. Requiere iniciar sesión.
+  entorno_demo: https://d100kwsh1k6dzg.cloudfront.net/
 
 extra_css:
   - assets/stylesheets/portal.css

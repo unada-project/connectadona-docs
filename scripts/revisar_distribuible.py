@@ -30,7 +30,9 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 # Recursos externos que el navegador cargaría (scripts, estilos, fuentes, imágenes)
 CARGA_EXTERNA = re.compile(r"""(?:src|href)\s*=\s*["'](https?://[^"']+)["'][^>]*?(?:rel=["']?(?:stylesheet|preload|preconnect|modulepreload|icon)|>)|url\(\s*["']?(https?://[^)"']+)""", re.I)
 # Enlaces propios permitidos: la aplicación y la URL del propio sitio publicado (enlaces canónicos)
-ENLACES_OK = tuple(u for u in ("https://app.connectadona.org", os.environ.get("SITE_URL", "")) if u)
+# Entorno de demostración (stage) enlazado desde la cabecera: única URL de infraestructura autorizada
+ENTORNO_DEMO = "https://d100kwsh1k6dzg.cloudfront.net/"
+ENLACES_OK = tuple(u for u in ("https://app.connectadona.org", ENTORNO_DEMO, os.environ.get("SITE_URL", "")) if u)
 
 def main():
     if not SITE.exists():
@@ -57,6 +59,8 @@ def main():
             if es_vendor and nombre in ("dirección local o privada", "credencial", "infraestructura"):
                 continue  # bibliotecas de terceros (Mermaid, Material, lunr): sin contenido del proyecto
             for m in pat.finditer(texto):
+                if nombre == "infraestructura" and texto.startswith(ENTORNO_DEMO, max(0, texto.rfind("https://", 0, m.end()))) and m.start() < texto.rfind("https://", 0, m.end()) + len(ENTORNO_DEMO):
+                    continue  # el enlace autorizado al entorno de demostración
                 errores.append(f"{nombre} en {rel}: «{texto[max(0,m.start()-40):m.end()+40].strip()}»")
         if not es_vendor:
             for m in EMAIL.finditer(texto):

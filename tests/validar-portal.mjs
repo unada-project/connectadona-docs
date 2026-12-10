@@ -202,6 +202,30 @@ for (const ruta of PAGINAS.filter((r) => r !== "/")) {
   await page.close();
 }
 
+// 10. Cabecera: acceso al entorno de demostración en todas las páginas, sin tapar el buscador
+for (const [ruta, viewport] of [...PAGINAS.map((r) => [r, { width: 1440, height: 900 }]), ["/fichas/F03-arquitectura-software/", { width: 800, height: 700 }], ["/fichas/F04-arquitectura-datos/", { width: 390, height: 844 }], ["/", { width: 320, height: 700 }]]) {
+  const page = await nuevaPagina(viewport);
+  await page.goto(BASE + ruta, { waitUntil: "networkidle" });
+  const d = await page.evaluate(() => {
+    const a = document.querySelectorAll(".md-header a.cd-demo");
+    const el = a[0];
+    const caja = (e) => e && e.getBoundingClientRect();
+    const buscar = [...document.querySelectorAll('.md-header .md-search, .md-header label[for="__search"]')].map(caja).filter((r) => r && r.width > 0);
+    const r = caja(el);
+    const solapa = r && buscar.some((b) => !(r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom));
+    return {
+      n: a.length, href: el?.href, target: el?.target, rel: el?.rel || "",
+      etiqueta: el?.getAttribute("aria-label") || "", texto: el?.textContent.trim(), icono: !!el?.querySelector("svg"),
+      visible: !!r && r.width > 0 && r.right <= window.innerWidth, solapa,
+    };
+  });
+  const etiqueta = `${ruta} (${viewport.width}px)`;
+  ok(`${etiqueta} enlace «Entorno de demostración» en la cabecera`, d.n === 1 && /^Entorno de demostración/.test(d.texto) && /Entorno de demostración/.test(d.etiqueta) && d.icono);
+  ok(`${etiqueta} el entorno de demostración se abre en una pestaña nueva`, d.target === "_blank" && /noopener/.test(d.rel) && d.href === "https://d100kwsh1k6dzg.cloudfront.net/", d.href);
+  ok(`${etiqueta} enlace visible sin tapar el buscador`, d.visible && !d.solapa);
+  await page.close();
+}
+
 await browser.close();
 const fallos = resultados.filter((r) => !r.ok);
 fs.mkdirSync(new URL("../revision/", import.meta.url), { recursive: true });

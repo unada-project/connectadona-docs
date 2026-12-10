@@ -118,7 +118,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
-| `docs/assets/stylesheets/portal.css` | 26.0 KB | `a48a5414e26e0c90` |
+| `docs/assets/stylesheets/portal.css` | 27.0 KB | `110f5d4dd4904692` |
 
 ## fichas
 
