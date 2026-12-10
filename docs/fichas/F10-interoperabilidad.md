@@ -2,9 +2,9 @@
 
 ## En resumen
 
-Esta ficha prepara una primera conversación técnica con otras plataformas del sector, como los sistemas de gestión de entidades sociales. Plantea tres escenarios en los que las capacidades de ConnectaDona podrían ser útiles para otros sistemas y las cuestiones que conviene resolver conjuntamente antes de concretar cualquiera de ellos.
+Esta ficha estudia las posibilidades de interoperabilidad de ConnectaDona con otras plataformas del sector, como los sistemas de gestión de entidades sociales. Plantea tres escenarios en los que las capacidades de ConnectaDona podrían ser útiles para otros sistemas y las cuestiones que conviene resolver conjuntamente antes de concretar cualquiera de ellos.
 
-Los escenarios son **puntos de partida**, no integraciones existentes ni una solución decidida. No presuponen ninguna funcionalidad de otros sistemas: lo que ofrece y necesita cada plataforma se confirmará en esa conversación.
+Los escenarios son **puntos de partida**, no integraciones existentes ni una solución decidida. No presuponen ninguna funcionalidad de otros sistemas: lo que ofrece y necesita cada plataforma se confirmará en la conversación técnica con cada una.
 
 ## Punto de partida
 
@@ -107,7 +107,7 @@ flowchart LR
 | **Información intercambiable** | Recursos y sus entidades; taxonomías, mediante una tabla de correspondencia. Los datos de profesionales solo con una base legal y una finalidad definidas. Las conversaciones de Gaia no se consideran datos de intercambio |
 | **Por definir conjuntamente** | Qué plataforma es la referencia de cada dato, en qué sentido fluye la información, con qué frecuencia se actualiza y cómo se identifican y concilian los registros de ambas. Hoy la API no expone las fechas de modificación ni notifica los cambios a otros sistemas, y las bajas son borrados sin evento asociado |
 
-## Cuestiones para una reunión técnica conjunta
+## Cuestiones para definir conjuntamente
 
 Antes de concretar cualquier escenario, conviene acordar conjuntamente estas cuestiones:
 

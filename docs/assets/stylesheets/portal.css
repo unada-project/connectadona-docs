@@ -366,17 +366,19 @@ body { -webkit-font-smoothing: antialiased; }
 .cd-footer-brand { display: flex; align-items: center; gap: .5rem; }
 .cd-footer-brand img { width: 18px; height: 18px; }
 
-/* Portada: encabezado en dos columnas con los recorridos; capacidades sin marco de tarjeta */
-.cd-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; align-items: start; }
+/* Portada: encabezado en dos columnas, texto y captura real de la aplicación; capacidades sin marco de tarjeta */
+.cd-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 2.6rem; align-items: center; padding-top: 2.2rem; padding-bottom: 2rem; }
 .cd-hero__title { max-width: none; }
-.cd-hero__routes { margin-top: 2.2rem; padding: 1rem 1.2rem; background: var(--cd-paper); border: 1px solid var(--cd-line); border-radius: 8px; }
-.cd-hero__routes h2 { margin: 0 0 .6rem; font-family: var(--cd-heading-font); font-size: .82rem; font-weight: 650; color: var(--cd-plum-deep); }
-.cd-hero__routes p { margin: 0 0 .7rem; font-size: .68rem; line-height: 1.7; color: var(--cd-ink-soft); }
-.cd-hero__routes strong { color: var(--cd-plum-deep); }
-.cd-hero__routes a { font-weight: 700; color: var(--cd-plum); text-decoration: none; padding: .05rem .35rem; border-radius: 4px; background: var(--cd-plum-soft); }
-.cd-hero__routes a:hover { background: var(--cd-plum); color: #fff; }
-.cd-hero__routes span { color: var(--cd-faint); }
-.cd-hero__routes .cd-hero__routes-note { margin: 0; font-size: .62rem; }
+.cd-hero__shot { margin: 0; }
+.cd-hero__shot img { display: block; width: 100%; height: auto; border: 1px solid var(--cd-line); border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgb(61 31 58 / .08); }
+.cd-hero__shot figcaption { margin-top: .45rem; font-size: .62rem; line-height: 1.4; color: var(--cd-ink-soft); }
+
+.cd-home > h2:first-child { margin-top: .2em; }
+.md-typeset .cd-routes { margin-top: .4rem; }
+.md-typeset p.cd-route { color: var(--cd-faint); gap: .3rem .5rem; }
+.md-content__inner:has(.cd-home) { margin-top: .6rem; }
+.md-typeset p.cd-route:last-child { border-bottom: 1px solid var(--cd-line); }
+.md-typeset p.cd-route a:hover { background: var(--cd-plum); color: #fff; }
 
 .cd-capabilities { border: 0; border-top: 1px solid var(--cd-line); border-radius: 0; background: none; }
 .cd-capability { border-left: 0; padding: .9rem 1.5rem .2rem 0; }
@@ -384,12 +386,12 @@ body { -webkit-font-smoothing: antialiased; }
 .md-typeset .cd-capabilities__base { background: none; border: 0; border-top: 1px solid var(--cd-line-soft); border-radius: 0; padding: .6rem 0 0; }
 
 @media screen and (max-width: 76.1875em) {
-  .cd-hero__inner { grid-template-columns: 1fr; gap: 0; }
-  .cd-hero__routes { margin-top: 1.4rem; }
+  .cd-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 2rem; }
   .cd-capability:nth-child(n+3) { border-top: 0; }
 }
 @media screen and (max-width: 44.9375em) {
   .cd-capability { border-top: 0; padding-right: 0; }
+  .cd-hero__inner { grid-template-columns: 1fr; gap: 1.4rem; }
 }
 
 /* Código: las líneas largas (URL de peticiones) parten línea en lugar de quedar bajo el botón de copiar */

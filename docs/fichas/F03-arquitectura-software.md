@@ -109,7 +109,7 @@ El código de la plataforma se reparte en cuatro repositorios, uno por pieza o r
 | `infrastructure` | Infraestructura de producción en Terraform y su validación en CI |
 | `qa` | Pruebas funcionales de extremo a extremo por rol, que levantan el sistema completo ([ficha F08](F08-quality-engineering.md)) |
 
-El sitio web informativo público de ConnectaDona tiene sus propios repositorios y queda fuera del alcance de este dossier.
+El sitio web informativo público de ConnectaDona tiene sus propios repositorios y queda fuera del alcance de esta documentación.
 
 ## Monolito modular y arquitectura hexagonal
 

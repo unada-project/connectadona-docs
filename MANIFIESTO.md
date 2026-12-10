@@ -118,7 +118,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
-| `docs/assets/stylesheets/portal.css` | 20.0 KB | `81149ddb0eacc2a2` |
+| `docs/assets/stylesheets/portal.css` | 20.0 KB | `2b8b2211de4d5cd8` |
 
 ## fichas
 
@@ -126,17 +126,17 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 |---|---|---|
 | `docs/fichas/F01-vision-producto.md` | 8.8 KB | `2b3d0cda1430d66c` |
 | `docs/fichas/F02-capacidades-funcionales.md` | 10.9 KB | `117f9c4067d22042` |
-| `docs/fichas/F03-arquitectura-software.md` | 19.3 KB | `86d42bde6982a673` |
+| `docs/fichas/F03-arquitectura-software.md` | 19.3 KB | `e53bae9cfa9219bc` |
 | `docs/fichas/F04-arquitectura-datos.md` | 25.6 KB | `4c60bf7086b4e2f6` |
 | `docs/fichas/F05-api-contratos.md` | 16.9 KB | `7ebc3747abfd6a90` |
 | `docs/fichas/F06-inteligencia-artificial.md` | 22.2 KB | `09828d8e07b33d82` |
 | `docs/fichas/F07-seguridad-privacidad.md` | 16.5 KB | `6ef065704cd3aa18` |
 | `docs/fichas/F08-quality-engineering.md` | 15.3 KB | `bc6181c958e1bc01` |
 | `docs/fichas/F09-infraestructura-devops.md` | 15.3 KB | `edbdf914b0df52c9` |
-| `docs/fichas/F10-interoperabilidad.md` | 9.5 KB | `3c653adbb0045c65` |
+| `docs/fichas/F10-interoperabilidad.md` | 9.5 KB | `85f098253b6f53e7` |
 
 ## raíz
 
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
-| `docs/index.md` | 5.6 KB | `8733de428a194288` |
+| `docs/index.md` | 6.4 KB | `5eccf355ea715d57` |

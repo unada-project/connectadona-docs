@@ -88,8 +88,25 @@ AWS, contenedores, Terraform, entornos, despliegue y evolución operativa.
 
 <span class="cd-explore__code">F10</span>
 [Interoperabilidad](fichas/F10-interoperabilidad.md){ .cd-explore__title }
-Tres escenarios de integración y las cuestiones para una reunión técnica conjunta.
+Tres escenarios de integración y las cuestiones que conviene definir conjuntamente.
 { .cd-explore__item }
+
+</div>
+
+## Recorridos de lectura { #recorridos-recomendados }
+
+Cada ficha se puede leer de forma independiente. Según el perfil, este orden ayuda a empezar:
+
+<div class="cd-routes" markdown>
+
+**Dirección y responsables de producto** [F01](fichas/F01-vision-producto.md) → [F02](fichas/F02-capacidades-funcionales.md) → [F10](fichas/F10-interoperabilidad.md)
+{ .cd-route }
+
+**Arquitectos y desarrolladores** [F03](fichas/F03-arquitectura-software.md) → [F04](fichas/F04-arquitectura-datos.md) → [F05](fichas/F05-api-contratos.md) → [F06](fichas/F06-inteligencia-artificial.md) → [F10](fichas/F10-interoperabilidad.md)
+{ .cd-route }
+
+**Responsables de tecnología y operaciones** [F07](fichas/F07-seguridad-privacidad.md) → [F08](fichas/F08-quality-engineering.md) → [F09](fichas/F09-infraestructura-devops.md)
+{ .cd-route }
 
 </div>
 
