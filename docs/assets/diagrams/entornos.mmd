@@ -1,0 +1,38 @@
+---
+title: "Despliegue · Entornos: local, integración continua, preproducción y producción"
+---
+%% ConnectaDona — vista de despliegue (entornos)
+flowchart LR
+    subgraph LOCAL["Local · perfil dev"]
+        direction TB
+        l1["Aplicación web<br/>servidor Vite"]
+        l2["API<br/>Spring Boot local"]
+        l3[("Base de datos<br/>PostgreSQL 17 · pgvector · PostGIS<br/>Docker Compose")]
+        l1 --> l2 --> l3
+    end
+
+    subgraph CI["Integración continua · GitHub Actions · perfil test"]
+        direction TB
+        c1["Pruebas de la API<br/>Testcontainers"]
+        c2["Pruebas de la aplicación web<br/>Vitest · Playwright"]
+    end
+
+    subgraph STAGE["Preproducción · perfil stage · AWS"]
+        direction TB
+        s1["Aplicación web<br/>S3 + CloudFront"]
+        s2["API<br/>Lightsail Containers"]
+        s3[("Base de datos<br/>PostgreSQL · pgvector · PostGIS")]
+        s1 --> s2 --> s3
+    end
+
+    subgraph PROD["Producción · perfil prod · AWS eu-west-1"]
+        direction TB
+        p1["Aplicación web<br/>S3 privado + CloudFront<br/>dominio de la aplicación"]
+        p2["API<br/>Lightsail Containers<br/>dominio de la API"]
+        p3[("Base de datos<br/>Lightsail PostgreSQL 17<br/>pgvector · PostGIS")]
+        p1 --> p2 --> p3
+    end
+
+    LOCAL -- "push / pull request" --> CI
+    CI -- "merge en dev + etiqueta stage-v*" --> STAGE
+    STAGE -. "merge en main<br/>despliegue controlado manualmente" .-> PROD

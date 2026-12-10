@@ -1,0 +1,17 @@
+%% ConnectaDona — Indexación de un recurso al publicarlo
+sequenceDiagram
+  actor T as Profesional
+  participant A as API
+  participant E as Evento de dominio
+  participant L as OpenAI gpt-4o-mini
+  participant V as OpenAI embeddings
+  participant DB as PostgreSQL · pgvector
+  T->>A: Publicar recurso
+  A->>DB: estado = PUBLISHED, published_at
+  A-->>T: Publicado
+  A-)E: Recurso publicado (asíncrono)
+  E->>E: Documento de búsqueda: título, resumen,<br/>intención, tipo, modalidad, descripción, requisitos
+  E->>L: Clasificación (intención, públicos, necesidades, temas)
+  E->>V: Vector de 1536 dimensiones
+  E->>DB: Alta o actualización en el índice (HNSW)
+  Note over T,DB: Al retirar el recurso, otro evento lo elimina del índice

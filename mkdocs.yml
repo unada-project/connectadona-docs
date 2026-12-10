@@ -1,0 +1,106 @@
+site_name: ConnectaDona · Documentación técnica
+site_description: Arquitectura, capacidades e interoperabilidad de ConnectaDona
+site_author: ConnectaDona
+copyright: ConnectaDona · Documentación técnica
+site_url: !ENV [SITE_URL, ""]
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+strict: true
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: es
+  font: false
+  logo: assets/branding/logo-blanco.svg
+  favicon: assets/branding/favicon.svg
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra:
+  # Indexación por buscadores: desactivada hasta la aprobación de la publicación (PORTAL_INDEXABLE=true).
+  indexable: !ENV [PORTAL_INDEXABLE, false]
+  generator: false
+
+extra_css:
+  - assets/stylesheets/portal.css
+extra_javascript:
+  - assets/javascripts/portal.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+      permalink: true
+      permalink_title: Enlace a este apartado
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search:
+      lang: es
+
+hooks:
+  - scripts/hooks.py
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+exclude_docs: |
+  *.mmd
+  .DS_Store
+
+nav:
+  - Inicio: index.md
+  - Producto:
+      - F01 · Visión del producto: fichas/F01-vision-producto.md
+      - F02 · Capacidades funcionales: fichas/F02-capacidades-funcionales.md
+  - Arquitectura y tecnología:
+      - F03 · Arquitectura de software: fichas/F03-arquitectura-software.md
+      - F04 · Arquitectura y modelo de datos: fichas/F04-arquitectura-datos.md
+      - F05 · API y contratos: fichas/F05-api-contratos.md
+      - F06 · Inteligencia artificial y búsqueda: fichas/F06-inteligencia-artificial.md
+  - Ingeniería y operación:
+      - F07 · Seguridad y privacidad: fichas/F07-seguridad-privacidad.md
+      - F08 · Quality Engineering: fichas/F08-quality-engineering.md
+      - F09 · Infraestructura y DevOps: fichas/F09-infraestructura-devops.md
+  - Integración:
+      - F10 · Interoperabilidad: fichas/F10-interoperabilidad.md
+  - Anexos:
+      - Anexos técnicos: anexos/index.md
+      - Diccionario de datos: anexos/diccionario-datos.md

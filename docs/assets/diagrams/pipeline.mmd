@@ -1,0 +1,29 @@
+---
+title: "Integración continua y despliegue a preproducción"
+---
+flowchart TB
+  classDef auto fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef man fill:#fff8e6,stroke:#c9a227,color:#2e2230
+
+  PR(["Push o pull request"])
+
+  subgraph CI["Integración continua · GitHub Actions · automática"]
+    direction LR
+    CB["<b>API</b><br/>JDK 21 · imagen PostgreSQL de pruebas<br/>./mvnw test · docker build"]:::auto
+    CF["<b>Aplicación web</b><br/>Node 22 · pnpm 9<br/>lint con línea base · Vitest con cobertura<br/>Playwright CT · E2E en 3 navegadores"]:::auto
+    CT["<b>Infraestructura</b><br/>terraform fmt -check · init · validate"]:::auto
+    CB ~~~ CF ~~~ CT
+  end
+
+  TAG(["Etiqueta stage-v* sobre dev<br/>la crea el equipo"]):::man
+
+  subgraph ST["Despliegue a preproducción · GitHub Actions · automático"]
+    direction LR
+    SB["<b>API</b><br/>comprueba que el commit está en dev<br/>imagen → GHCR → Lightsail Containers<br/>espera el servicio · /actuator/health"]:::auto
+    SF["<b>Aplicación web</b><br/>pnpm build con la URL de la API<br/>sincroniza S3 · invalida CloudFront<br/>comprueba la URL"]:::auto
+    SB ~~~ SF
+  end
+
+  PR --> CI
+  TAG --> ST
+  CI -. "el equipo revisa el resultado<br/>antes de crear la etiqueta" .-> TAG

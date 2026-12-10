@@ -1,0 +1,49 @@
+---
+title: "Nivel 3 · Componentes de la API: módulos, puertos y adaptadores"
+---
+%% ConnectaDona — C4 nivel 3 (componentes de la API)
+flowchart TB
+  classDef cont fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+  W(["Aplicación web"]):::cont
+
+  subgraph IN["Entrada · apps/"]
+    direction LR
+    SEC["<b>Seguridad</b><br/>JWT · rol global<br/>rol en la entidad"]
+    CTRL["<b>Controladores</b><br/>REST y SSE<br/>backoffice · resources"]
+    READ["<b>Lecturas</b><br/>SQL optimizado<br/>publicados · favoritos"]
+    SEC ~~~ CTRL ~~~ READ
+  end
+
+  subgraph MOD["Módulos de negocio · modules/"]
+    direction LR
+    M0["<b>Acceso</b><br/>políticas por rol,<br/>entidad y objeto"]
+    M1["Cuentas"]
+    M2["Entidades"]
+    M3["Pertenencias"]
+    M4["<b>Recursos sociales</b><br/>eventos: publicar · retirar"]
+    M5["Recursos de interés"]
+    M6["Asistente Gaia"]
+    M0 ~~~ M1 ~~~ M2 ~~~ M3 ~~~ M4 ~~~ M5 ~~~ M6
+  end
+
+  subgraph OUT["Adaptadores de salida · infrastructure/"]
+    direction LR
+    A1["Persistencia JPA"]
+    A2["Índice vectorial<br/>pgvector"]
+    A3["IA · Spring AI"]
+    A4["Ficheros e<br/>imágenes públicas"]
+    A5["Correo"]
+    A1 ~~~ A2 ~~~ A3 ~~~ A4 ~~~ A5
+  end
+
+  subgraph EXT["Fuera de la API"]
+    direction LR
+    DB[("Base de datos<br/>PostgreSQL 17")]:::cont
+    OAI["OpenAI"]:::ext
+    CLD["Cloudinary"]:::ext
+    RS["Resend"]:::ext
+    DB ~~~ OAI ~~~ CLD ~~~ RS
+  end
+
+  W --> IN --> MOD --> OUT --> EXT

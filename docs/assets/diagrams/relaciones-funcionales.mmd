@@ -1,0 +1,26 @@
+---
+title: "Entidades, profesionales, recursos y publicación"
+---
+flowchart LR
+  classDef org fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef pub fill:#e8f4f2,stroke:#0f766e,color:#12302d
+
+  subgraph ENT["Cada entidad"]
+    direction TB
+    O["<b>Entidad</b><br/>ficha y logo"]:::org
+    P["<b>Profesionales</b><br/>coordinadoras y técnicas"]:::org
+    D["<b>Recursos en borrador</b><br/>solo visibles para la entidad"]:::org
+    O --- P
+    P -->|"crean y editan"| D
+  end
+
+  subgraph RED["Toda la red"]
+    direction TB
+    C["<b>Catálogo compartido</b><br/>recursos publicados y vigentes<br/>de todas las entidades"]:::pub
+    U["Buscador · Gaia ·<br/>fichas · recursos de interés"]:::pub
+    C --> U
+  end
+
+  D -->|"publicar"| C
+  C -->|"retirar"| D
+  ADM(["Administración de la plataforma<br/>alta de entidades y coordinadoras"]) -.-> O

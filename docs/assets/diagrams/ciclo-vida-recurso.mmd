@@ -1,0 +1,23 @@
+%% ConnectaDona — Ciclo de vida de un recurso social
+stateDiagram-v2
+  direction LR
+  [*] --> DRAFT : crear
+  DRAFT --> DRAFT : editar
+  DRAFT --> PUBLISHED : publicar
+  PUBLISHED --> PUBLISHED : republicar
+  PUBLISHED --> DRAFT : retirar
+  DRAFT --> Eliminado : eliminar
+  Eliminado --> [*]
+
+  state PUBLISHED {
+    direction LR
+    Vigente --> Caducado : fin de inscripción
+  }
+
+  note right of PUBLISHED
+    Publicar: fija published_at e indexa el recurso
+    para la búsqueda semántica (asíncrono).
+    Retirar: lo quita del índice.
+    Caducado: el estado guardado sigue siendo PUBLISHED;
+    las consultas lo excluyen.
+  end note

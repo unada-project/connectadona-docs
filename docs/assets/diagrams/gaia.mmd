@@ -1,0 +1,30 @@
+%% Asistente Gaia: un turno de conversación
+sequenceDiagram
+  autonumber
+  actor T as Profesional
+  participant W as Aplicación web
+  participant A as API (Gaia)
+  participant M as Memoria de conversación<br/>(PostgreSQL)
+  participant L as OpenAI (gpt-4o-mini)
+  participant H as Herramientas<br/>de catálogo
+
+  T->>W: Mensaje
+  W->>A: POST /backoffice/assistant/chat/reply/stream {sessionId?, message}
+  A-->>W: event: session {sessionId}
+  A->>M: Últimos 20 mensajes de la conversación
+  A->>L: Instrucciones + historial + mensaje + herramientas disponibles
+  loop Cuando el modelo lo decide
+    L-->>A: Llamada a herramienta
+    alt Buscar recursos
+      A->>H: Búsqueda semántica en el catálogo publicado (5 resultados)
+    else Consultar ficha
+      A->>H: Detalle de un recurso
+    end
+    H-->>A: Resultados
+    A->>L: Resultados de la herramienta
+  end
+  L-->>A: Respuesta en fragmentos
+  A-->>W: event: delta {text} (n veces)
+  A->>M: Guarda el mensaje y la respuesta
+  A-->>W: event: done {sessionId}
+  W-->>T: Respuesta en Markdown con enlaces a las fichas

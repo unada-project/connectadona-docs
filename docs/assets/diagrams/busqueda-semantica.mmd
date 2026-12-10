@@ -1,0 +1,19 @@
+%% Búsqueda semántica (perfil por defecto)
+sequenceDiagram
+  autonumber
+  actor U as Profesional
+  participant W as Aplicación web
+  participant A as API
+  participant E as OpenAI (embeddings)
+  participant DB as PostgreSQL<br/>(pgvector + PostGIS)
+
+  U->>W: Consulta en lenguaje natural + filtros
+  W->>A: GET /backoffice/resources/search/semantic?q=…
+  A->>A: Valida los filtros
+  A->>E: Vector de la consulta (text-embedding-3-small)
+  E-->>A: Vector de 1536 dimensiones
+  A->>DB: Similitud de coseno con el índice de recursos<br/>+ solo publicados y vigentes<br/>+ tipo, modalidad, ciudad, entidad, situación administrativa<br/>+ rectángulo geográfico (PostGIS)
+  DB-->>A: Recursos ordenados por puntuación
+  A->>DB: Total de recursos que cumplen los filtros
+  A-->>W: Página de resultados (score, clasificación, entidad, ciudad)
+  W-->>U: Lista y mapa

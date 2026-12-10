@@ -1,0 +1,21 @@
+---
+title: "Motor de búsqueda: recuperación en uso y línea de desarrollo"
+---
+flowchart LR
+  classDef now fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef dev fill:#ffffff,stroke:#0f766e,stroke-width:2px,stroke-dasharray:6 4,color:#12302d
+
+  Q(["Consulta en lenguaje natural<br/>+ filtros + área del mapa"])
+  SEM["<b>Recuperación semántica</b><br/>embedding de la consulta<br/>similitud de coseno (pgvector)"]:::now
+  FIL["<b>Filtros estructurados y geográficos</b><br/>publicado y vigente · tipo · modalidad<br/>ciudad · entidad · situación administrativa<br/>rectángulo del mapa (PostGIS)"]:::now
+  R(["<b>Resultados</b><br/>ordenados por similitud"]):::now
+  DEV["<b>En desarrollo</b><br/>búsqueda híbrida con criterios textuales<br/>optimización del ranking<br/>evaluación sistemática de la relevancia"]:::dev
+
+  Q --> SEM --> FIL --> R
+  DEV -.-> SEM
+
+  subgraph LEY["Leyenda"]
+    direction LR
+    K1["en uso"]:::now
+    K2["en desarrollo o experimental"]:::dev
+  end

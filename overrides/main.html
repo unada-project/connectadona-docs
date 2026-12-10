@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block libs %}
+  {{ super() }}
+  {#- Mermaid alojado localmente: Material solo lo descarga de un CDN si no está definido. -#}
+  <script src="{{ 'assets/javascripts/vendor/mermaid.min.js' | url }}"></script>
+  <script src="{{ 'assets/javascripts/mermaid-tema.js' | url }}"></script>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {%- if not config.extra.indexable or config.extra.indexable == "false" %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
+{% endblock %}

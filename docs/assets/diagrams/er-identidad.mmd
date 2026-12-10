@@ -1,0 +1,46 @@
+%% ConnectaDona — Identidad, entidades y recursos de interés
+%% Todas las relaciones tienen clave foránea. Los valores permitidos se validan en la aplicación y con CHECK en la base de datos.
+%% [DP] = dato personal. NN = NOT NULL.
+erDiagram
+  accounts {
+    uuid id PK "NN, UUID v4 generado en servidor"
+    varchar255 email UK "NN [DP] login, único sin mayúsculas"
+    varchar255 password_hash "NN credencial, nunca se intercambia"
+    varchar255 status "NN INVITED|ACTIVE"
+    varchar255 global_role "NN USER|PLATFORM_ADMIN"
+    bigint version "NN, +1 en cada cambio"
+  }
+  organizations {
+    uuid id PK "NN"
+    varchar255 name "NN 1-100"
+    text name_normalized UK "generada, única"
+    varchar255 status "NN ACTIVE|INACTIVE"
+    varchar100 email "contacto de la entidad"
+    text description
+    varchar2048 url
+    varchar20 phone "contacto de la entidad"
+    varchar2048 image_url
+    bigint version "NN"
+  }
+  organization_memberships {
+    uuid id PK "NN"
+    uuid organization_id FK "NN"
+    uuid account_id FK "NN, único: una entidad"
+    varchar255 name "NN [DP] 2-100"
+    varchar255 role "NN ORG_TECHNICIAN|ORG_COORDINATOR"
+  }
+  account_favorite_resources {
+    uuid account_id PK,FK "NN"
+    uuid resource_id PK,FK "NN"
+    timestamptz created_at "NN"
+  }
+  social_resources {
+    uuid id PK
+    uuid organization_id FK
+  }
+
+  organizations ||--o{ organization_memberships : "equipo (se rechaza)"
+  accounts ||--o| organization_memberships : "pertenencia (cascada)"
+  accounts ||--o{ account_favorite_resources : "marca (cascada)"
+  social_resources ||--o{ account_favorite_resources : "marcado (cascada)"
+  organizations ||--o{ social_resources : "publica (se rechaza)"

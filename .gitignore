@@ -1,0 +1,25 @@
+# Entornos y dependencias
+.venv/
+tests/node_modules/
+__pycache__/
+*.pyc
+
+# Sitio generado: lo construye la CI; nunca se mantiene a mano
+site/
+
+# Resultados locales de validación y capturas de revisión
+revision/
+
+# Sistema operativo y editores
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+.idea/
+.vscode/
+
+# Material que no forma parte del portal público
+*.sql
+openapi*.json
+.env
+.cache/

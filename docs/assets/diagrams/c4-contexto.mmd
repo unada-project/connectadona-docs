@@ -1,0 +1,27 @@
+---
+title: "Nivel 1 · Contexto: quién usa ConnectaDona y con qué sistemas habla"
+---
+%% ConnectaDona — C4 nivel 1 (contexto)
+flowchart TB
+  classDef person fill:#6b2a6a,stroke:#4a1a49,color:#ffffff
+  classDef system fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+
+  T(["<b>Técnica</b><br/>mantiene el catálogo de su entidad,<br/>busca recursos y usa Gaia"]):::person
+  C(["<b>Coordinadora</b><br/>lo mismo, más la ficha de la entidad<br/>y el equipo"]):::person
+  A(["<b>Administración de plataforma</b><br/>da de alta entidades y gestiona<br/>todas"]):::person
+
+  CD["<b>ConnectaDona</b><br/>catálogo compartido de recursos sociales,<br/>búsqueda en lenguaje natural y asistente Gaia"]:::system
+
+  OAI["<b>OpenAI</b><br/>modelos de lenguaje y embeddings"]:::ext
+  CLD["<b>Cloudinary</b><br/>adjuntos de los recursos<br/>y logos de las entidades"]:::ext
+  RS["<b>Resend</b><br/>correo: invitaciones y<br/>recuperación de acceso"]:::ext
+  MAP["<b>CartoCiudad · IGN · CARTO</b><br/>geocodificación y capas de mapa"]:::ext
+
+  T -->|"usa"| CD
+  C -->|"usa"| CD
+  A -->|"usa"| CD
+  CD -->|"genera propuestas, clasifica,<br/>vectoriza y conversa"| OAI
+  CD -->|"guarda y sirve ficheros"| CLD
+  CD -->|"envía correos"| RS
+  CD -->|"busca direcciones y<br/>muestra mapas"| MAP

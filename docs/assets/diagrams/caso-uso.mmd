@@ -1,0 +1,28 @@
+---
+title: "Caso de uso: de un PDF a la orientación de una persona"
+---
+flowchart TB
+  classDef a fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ia fill:#e8f4f2,stroke:#0f766e,color:#12302d
+  classDef b fill:#fff8e6,stroke:#c9a227,color:#2e2230
+
+  subgraph EA["Entidad A · técnica"]
+    direction LR
+    S1["<b>1 · Aporta el PDF</b><br/>del programa de formación"]:::a
+    S3["<b>3 · Revisa y completa</b><br/>ubicación, fechas y contacto<br/>y guarda el borrador"]:::a
+    S4["<b>4 · Publica</b><br/>el recurso en el catálogo compartido"]:::a
+  end
+
+  subgraph CD["ConnectaDona"]
+    direction LR
+    S2["<b>2 · La IA propone una ficha</b><br/>título, descripción, tipo, modalidad,<br/>requisitos y documentación"]:::ia
+    IDX["<b>Indexación automática</b><br/>clasificación y vector<br/>para la búsqueda"]:::ia
+  end
+
+  subgraph EB["Entidad B · técnica"]
+    direction LR
+    S5["<b>5 · Busca</b> en lenguaje natural<br/>«dona en atur que vol millorar<br/>les competències digitals»<br/>+ filtros y mapa"]:::b
+    S6["<b>6 · Consulta la ficha</b><br/>requisitos, documentación, plazos,<br/>ubicación y contacto"]:::b
+  end
+
+  S1 --> S2 --> S3 --> S4 --> IDX --> S5 --> S6

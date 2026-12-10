@@ -1,0 +1,37 @@
+%% Creación asistida de recursos: PDF / URL / texto → propuesta → revisión → alta → publicación
+sequenceDiagram
+  autonumber
+  actor T as Profesional
+  participant W as Aplicación web
+  participant A as API
+  participant X as Extracción<br/>(PDFBox / jsoup)
+  participant L as OpenAI (gpt-4o-mini)
+  participant E as OpenAI (embeddings)
+  participant DB as PostgreSQL
+
+  alt Texto
+    W->>A: POST /backoffice/resources/preview (TEXT)
+  else URL
+    W->>A: POST /backoffice/resources/preview (URL)
+    A->>X: Descarga la página y extrae el texto
+    X-->>A: Texto limpio
+  else PDF
+    W->>A: POST /backoffice/resources/preview/pdf
+    A->>X: Extrae el texto del PDF
+    X-->>A: Texto
+  end
+  A->>L: Instrucciones + texto, con salida en esquema JSON
+  L-->>A: Ficha propuesta
+  A-->>W: Propuesta en borrador (no se guarda)
+  T->>W: Revisa y completa la ficha
+  W->>A: POST /backoffice/resources
+  A->>DB: Guarda el recurso en borrador (validaciones del dominio)
+  T->>W: Publica
+  W->>A: POST /backoffice/resources/{id}/publish
+  A->>DB: Estado publicado
+  rect rgba(220,220,255,0.3)
+  Note over A,DB: Indexación asíncrona tras la publicación
+    A->>L: Clasificación (intención, audiencias, necesidades, temas)
+    A->>E: Vector del documento de búsqueda
+    A->>DB: Guarda vector y clasificación en el índice
+  end

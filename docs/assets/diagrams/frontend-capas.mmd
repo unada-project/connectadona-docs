@@ -1,0 +1,30 @@
+---
+title: "Nivel 3 · Componentes de la aplicación web: áreas y capas"
+---
+%% ConnectaDona — C4 nivel 3 (componentes de la aplicación web)
+flowchart TB
+  classDef cont fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+  RT["<b>Router</b> · React Router 7<br/>rutas bajo demanda · guardas por rol · árbol de navegación"]
+  FEAT["<b>features/</b> · una carpeta por área<br/>Acceso · Recursos · Entidades · Equipo · Gaia · Configuración · Tablero"]
+
+  subgraph LAYERS["Capas dentro de cada área"]
+    direction LR
+    P["Páginas"] --> C["Componentes"] --> H["Hooks<br/>TanStack Query"] --> S["Servicios"] --> RP["Repositorios"]
+  end
+
+  subgraph COMMON["Piezas comunes"]
+    direction LR
+    SH["<b>Interfaz</b><br/>Page · ficha · tablas<br/>Radix UI · shadcn/ui · Tailwind<br/>iconos Heroicons · tema de marca"]
+    ST["<b>Estado de interfaz</b><br/>Zustand"]
+    CL["<b>Cliente HTTP</b><br/>Axios + token<br/>fetch en streaming (Gaia)"]
+    SH ~~~ ST ~~~ CL
+  end
+
+  API[("API")]:::cont
+  MAP["CartoCiudad · IGN · CARTO<br/>mapas con Leaflet"]:::ext
+
+  RT --> FEAT --> LAYERS
+  LAYERS --> COMMON
+  COMMON -->|"REST + SSE (JSON)"| API
+  COMMON -.->|"geocodificación y capas de mapa"| MAP

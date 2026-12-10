@@ -1,0 +1,24 @@
+---
+title: "Comunicación entre componentes: eventos de dominio al publicar un recurso"
+---
+flowchart LR
+  classDef comp fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef store fill:#e8f4f2,stroke:#0f766e,color:#12302d
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+
+  UC["<b>Caso de uso</b><br/>publicar recurso"]:::comp
+  AG["<b>Agregado Recurso</b><br/>cambia de estado y<br/>registra el evento"]:::comp
+  BUS["<b>Bus de eventos</b><br/>interno de la API<br/>(Spring)"]:::comp
+  L1["<b>Registro de actividad</b><br/>síncrono, misma petición"]:::comp
+  L2["<b>Indexación</b><br/>asíncrona, tras responder"]:::comp
+  DB[("Base de datos<br/>recurso · audit.activity_log")]:::store
+  IDX[("Índice de búsqueda<br/>resource_embeddings")]:::store
+  OAI["OpenAI<br/>clasificación y embedding"]:::ext
+
+  UC --> AG
+  AG -->|"guarda"| DB
+  UC -->|"ResourcePublished<br/>eventId · occurredAt<br/>resourceId · organizationId"| BUS
+  BUS --> L1 --> DB
+  BUS --> L2
+  L2 --> OAI
+  L2 --> IDX

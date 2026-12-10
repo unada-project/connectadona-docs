@@ -1,0 +1,13 @@
+{
+  "name": "connectadona-docs-tests",
+  "private": true,
+  "description": "Validación funcional y visual del portal de documentación (Playwright).",
+  "type": "module",
+  "scripts": {
+    "validar": "node validar-portal.mjs"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "11.4.2",
+    "playwright": "1.61.1"
+  }
+}

@@ -1,0 +1,50 @@
+---
+title: "Nivel 3 · Componentes de IA y búsqueda (dentro de la API)"
+---
+%% ConnectaDona — C4 nivel 3 (componentes de IA y búsqueda)
+flowchart LR
+  classDef cont fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+  subgraph UI["Aplicación web"]
+    direction TB
+    U1["Buscador"]
+    U2["Crear con IA"]
+    U3["Publicar recurso"]
+    U4["Gaia"]
+  end
+
+  subgraph BE["API · Spring AI"]
+    direction TB
+    C1["Búsqueda semántica<br/>+ filtros + rectángulo de mapa"]
+    C2["Generador de propuestas<br/>extracción PDF (PDFBox) / web (jsoup)"]
+    C3["Clasificador + vectorizador<br/>(asíncrono, tras publicar)"]
+    C4["Asistente Gaia<br/>memoria + 2 herramientas"]
+  end
+
+  subgraph AI["OpenAI"]
+    direction TB
+    L["gpt-4o-mini<br/>lenguaje"]:::ext
+    E["text-embedding-3-small<br/>vectores 1536"]:::ext
+  end
+
+  subgraph DB["Base de datos · PostgreSQL 17"]
+    direction TB
+    V[("Índice vectorial<br/>pgvector · HNSW coseno")]
+    G[("Ubicaciones<br/>PostGIS")]
+    M[("Memoria de<br/>conversación")]
+  end
+
+  U1 --> C1
+  U2 --> C2
+  U3 --> C3
+  U4 --> C4
+  C1 --> E
+  C1 --> V
+  C1 --> G
+  C2 --> L
+  C3 --> L
+  C3 --> E
+  C3 --> V
+  C4 --> L
+  C4 --> M
+  C4 -->|"herramienta de búsqueda<br/>(sin filtros, 5 resultados)"| C1

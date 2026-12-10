@@ -1,0 +1,23 @@
+%% ConnectaDona — Invitación y primer acceso de una profesional
+sequenceDiagram
+  autonumber
+  actor C as Coordinadora<br/>(o administración)
+  participant W as Aplicación web
+  participant A as API
+  participant M as Correo<br/>(Resend)
+  actor N as Nueva técnica
+
+  C->>W: Nueva técnica: nombre y email
+  W->>A: Alta de profesional en la entidad
+  A->>A: Crea la cuenta (estado INVITADA) y la pertenencia
+  A->>A: Genera un enlace de activación de un solo uso (7 días)
+  A->>M: Envía la invitación con el enlace (sin contraseña)
+  M-->>N: Email de invitación
+  N->>W: Abre el enlace: «Activa el teu compte»
+  W->>A: Comprueba el enlace
+  N->>W: Elige su contraseña
+  W->>A: Establece la contraseña con el enlace
+  A->>A: Consume el enlace y la cuenta pasa a ACTIVA
+  N->>W: Inicia sesión con su contraseña
+  A-->>W: Sesión de 8 horas
+  Note over C,A: Si el enlace caduca o se pierde: «Reenviar invitació» (el anterior deja de funcionar)

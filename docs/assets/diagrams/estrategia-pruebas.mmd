@@ -1,0 +1,36 @@
+---
+title: "Estrategia de pruebas y su ejecución en la integración continua"
+---
+flowchart TB
+  classDef ci fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef out fill:#ffffff,stroke:#9aa3ad,stroke-dasharray:6 4,color:#2e2230
+
+  CI(["GitHub Actions<br/>push y pull request"])
+
+  subgraph BE["API · ./mvnw test · en cada cambio"]
+    direction LR
+    B1["Unitarias y de dominio<br/>JUnit 5 · Mockito<br/>object mothers · Datafaker"]:::ci
+    B2["Integración y persistencia<br/>Testcontainers<br/>PostgreSQL 17 + pgvector + PostGIS<br/>migraciones Flyway"]:::ci
+    B3["Aceptación de la API<br/>RestAssured sobre la aplicación completa<br/>incluida la auditoría"]:::ci
+    B4["Autorización<br/>matriz de permisos ejecutable<br/>pruebas entre dos entidades<br/>declaración de acceso de cada endpoint"]:::ci
+    B5["Contrato · JSON Schema<br/>IA y búsqueda con modelos simulados"]:::ci
+  end
+
+  subgraph FE["Aplicación web · en cada cambio"]
+    direction LR
+    F1["Unitarias y de componentes<br/>Vitest · Testing Library<br/>cobertura mínima exigida"]:::ci
+    F2["Componentes en navegador<br/>Playwright Component Testing"]:::ci
+    F3["E2E de inicio de sesión<br/>Playwright · Chromium, Firefox, WebKit"]:::ci
+    F4["Lint con línea base"]:::ci
+  end
+
+  subgraph EXT["Fuera de la integración continua"]
+    direction LR
+    X1["Repositorio QA<br/>E2E funcionales por rol<br/>sobre el sistema completo"]:::out
+    X2["Evaluación de la búsqueda<br/>baterías de consultas<br/>ejecución manual"]:::out
+    X3["Catálogo visual<br/>Storybook"]:::out
+  end
+
+  CI --> BE
+  CI --> FE
+  BE ~~~ EXT

@@ -1,0 +1,24 @@
+%% ConnectaDona — Dónde están los datos personales y qué servicios los reciben
+flowchart LR
+  subgraph PERS["Datos personales"]
+    direction TB
+    P1["Profesionales<br/>email · nombre · rol"]
+    P2["Contactos de entidades y recursos<br/>nombre · email · teléfono"]
+    P4["Mensajes a Gaia<br/>pueden describir a personas atendidas"]
+    P3["Ficheros adjuntos<br/>según su contenido"]
+  end
+  subgraph DEST["Dónde se guardan o procesan"]
+    direction TB
+    DB[("PostgreSQL · AWS eu-west-1")]
+    RS["Resend · correo"]
+    OAI["OpenAI · IA"]
+    CLD["Cloudinary · ficheros"]
+  end
+  P1 --> DB
+  P1 -->|"invitaciones y recuperación"| RS
+  P2 --> DB
+  P2 -.->|"solo si figura en la descripción"| OAI
+  P4 --> DB
+  P4 -->|"conversación"| OAI
+  P3 --> CLD
+  NAV["Mapas, tipografías y ficheros<br/>CartoCiudad · IGN · CARTO · Google Fonts · Cloudinary<br/>reciben IP y navegador"]

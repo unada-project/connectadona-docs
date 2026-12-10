@@ -1,0 +1,41 @@
+---
+title: "Despliegue · Arquitectura cloud de producción (AWS)"
+---
+flowchart LR
+  classDef aws fill:#fff4e5,stroke:#c2410c,color:#2e2230
+  classDef cont fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+
+  U(["Navegador<br/>de la profesional"])
+
+  subgraph AWS["AWS"]
+    direction LR
+    subgraph GLOBAL["Servicios globales"]
+      direction TB
+      R53["Route 53<br/>DNS del dominio"]:::aws
+      CF["CloudFront<br/>HTTPS · certificado ACM<br/>TLS 1.2 como mínimo"]:::aws
+    end
+    subgraph REG["Región eu-west-1 (Irlanda)"]
+      direction TB
+      S3[("S3 privado<br/>ficheros estáticos de la SPA<br/>solo accesible desde CloudFront")]:::aws
+      LC["Lightsail Containers<br/>contenedor Docker<br/>Spring Boot · HTTPS"]:::cont
+      LDB[("Lightsail PostgreSQL 17<br/>gestionado<br/>pgvector · PostGIS")]:::cont
+      LC -->|"JDBC"| LDB
+    end
+    CF -->|"Origin Access Control"| S3
+  end
+
+  subgraph EXT["Servicios externos usados por la API"]
+    direction TB
+    OAI["OpenAI<br/>lenguaje y embeddings"]:::ext
+    CLD["Cloudinary<br/>adjuntos y logos"]:::ext
+    RS["Resend<br/>correo"]:::ext
+  end
+  MAP["CartoCiudad · IGN · CARTO<br/>geocodificación y mapas"]:::ext
+
+  U -->|"resolución DNS"| R53
+  U -->|"HTTPS"| CF
+  U -->|"HTTPS · REST + SSE"| LC
+  U -.->|"HTTPS"| MAP
+  U -.->|"descarga de logos y adjuntos"| CLD
+  LC -->|"HTTPS"| EXT

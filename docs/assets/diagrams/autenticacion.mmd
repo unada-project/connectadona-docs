@@ -1,0 +1,35 @@
+%% Autenticación, petición autenticada y streaming del asistente
+sequenceDiagram
+  autonumber
+  actor U as Profesional
+  participant W as Aplicación web
+  participant A as API (Spring Security)
+  participant DB as PostgreSQL
+
+  rect rgba(200,220,255,0.25)
+  Note over U,DB: Inicio de sesión
+  U->>W: Email y contraseña
+  W->>A: POST /auth/login
+  A->>DB: Busca la cuenta y comprueba la contraseña
+  A-->>W: 200 {token, accountId, email, globalRoles}
+  Note over W: Token JWT válido durante 8 horas
+  end
+
+  rect rgba(200,255,200,0.25)
+  Note over U,DB: Petición autenticada
+  W->>A: GET /resources/published<br/>Authorization: Bearer token
+  A->>A: Verifica firma y caducidad del token
+  A->>DB: Resuelve entidad y rol de la usuaria
+  A->>DB: Ejecuta la operación
+  A-->>W: 200 JSON
+  end
+
+  rect rgba(255,235,200,0.25)
+  Note over U,DB: Respuesta del asistente en streaming (SSE)
+  W->>A: POST /backoffice/assistant/chat/reply/stream<br/>Authorization: Bearer token
+  A-->>W: event: session {sessionId}
+  loop Mientras se genera la respuesta
+    A-->>W: event: delta {text}
+  end
+  A-->>W: event: done {sessionId}
+  end

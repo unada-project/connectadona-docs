@@ -1,0 +1,33 @@
+---
+title: "Nivel 2 · Contenedores: las piezas que se despliegan"
+---
+%% ConnectaDona — C4 nivel 2 (contenedores)
+flowchart LR
+  classDef person fill:#6b2a6a,stroke:#4a1a49,color:#ffffff
+  classDef cont fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+
+  U(["<b>Profesionales</b><br/>técnica · coordinadora ·<br/>administración de plataforma"]):::person
+
+  subgraph CD["ConnectaDona"]
+    direction LR
+    W["<b>Aplicación web</b><br/>React 19 + TypeScript (SPA)<br/>interfaz en catalán"]:::cont
+    API["<b>API</b><br/>Java 21 + Spring Boot 3.5<br/>monolito modular"]:::cont
+    DB[("<b>Base de datos</b><br/>PostgreSQL 17<br/>pgvector · PostGIS")]:::cont
+    W -->|"REST + SSE (JSON)<br/>token JWT"| API
+    API -->|"JDBC"| DB
+  end
+
+  subgraph EXTAPI["Servicios externos usados por la API (HTTPS)"]
+    direction TB
+    CLD["<b>Cloudinary</b><br/>adjuntos y logos"]:::ext
+    OAI["<b>OpenAI</b><br/>lenguaje y embeddings"]:::ext
+    RS["<b>Resend</b><br/>correo"]:::ext
+  end
+
+  MAP["<b>CartoCiudad · IGN · CARTO</b><br/>geocodificación y capas de mapa"]:::ext
+
+  U -->|"HTTPS"| W
+  API --> EXTAPI
+  W -.->|"HTTPS, desde el navegador"| MAP
+  W -.->|"descarga de logos y adjuntos<br/>(URL públicas)"| CLD

@@ -1,0 +1,20 @@
+%% ConnectaDona — Mapa de la API: rutas agrupadas por el módulo del backend que las atiende
+flowchart TB
+
+  subgraph G1["Cuentas, entidades y tablero"]
+    direction LR
+    M1["<b>Cuentas</b><br/><br/>/auth/login<br/>/auth/forgot-password<br/>/auth/password-links/{token}<br/>/backoffice/me/**<br/>perfil · contraseña"]
+    M2["<b>Entidades y equipo</b><br/><br/>/backoffice/organizations/**<br/>/backoffice/techs/**<br/>logo · invitar · reenviar · baja"]
+    M6["<b>Tablero</b><br/><br/>/backoffice/dashboard<br/>métricas de entidades<br/>y recursos"]
+    M1 ~~~ M2 ~~~ M6
+  end
+
+  subgraph G2["Recursos, búsqueda y asistente"]
+    direction LR
+    M3["<b>Recursos sociales</b><br/><br/>/backoffice/resources/**<br/>publicar · retirar · ficheros · IA<br/>/backoffice/resources/search/**<br/>/backoffice/locations/**<br/>/resources/published"]
+    M4["<b>Recursos de interés</b><br/><br/>/resources/favorites<br/>/resources/{id}/favorite"]
+    M5["<b>Asistente Gaia</b><br/><br/>/backoffice/assistant/chat/**<br/>respuesta en streaming (SSE)"]
+    M3 ~~~ M4 ~~~ M5
+  end
+
+  G1 ~~~ G2

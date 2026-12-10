@@ -1,0 +1,20 @@
+---
+title: "Ejemplo ficticio: un recurso y los registros relacionados"
+---
+flowchart LR
+  classDef neg fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ia fill:#e8f4f2,stroke:#0f766e,color:#12302d
+  classDef idn fill:#fff8e6,stroke:#c9a227,color:#2e2230
+
+  ORG["<b>organizations</b><br/>Associació Exemple<br/>id 11111111-…"]:::neg
+  RES["<b>social_resources</b><br/>Programa de competències digitals<br/>TRAINING · HYBRID · PUBLISHED<br/>id 3d9f6b1e-…"]:::neg
+  LOC["<b>resource_locations</b><br/>Badalona, Barcelona<br/>41.4500, 2.2470 → geom"]:::neg
+  FIL["<b>resource_files</b><br/>programa.pdf<br/>application/pdf"]:::neg
+  EMB["<b>resource_embeddings</b><br/>vector 1536 · texto léxico<br/>needs: EMPLOYMENT, DIGITAL_SKILLS"]:::ia
+  FAV["<b>account_favorite_resources</b><br/>marcas de interés<br/>de cualquier profesional de la red"]:::idn
+
+  ORG -->|"organization_id"| RES
+  RES -->|"resource_id · 0..1"| LOC
+  RES -->|"resource_id · 0..5"| FIL
+  RES -->|"resource_id · 0..1<br/>solo si está publicado"| EMB
+  RES -->|"resource_id · 0..n"| FAV

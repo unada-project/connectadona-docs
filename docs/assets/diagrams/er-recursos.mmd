@@ -1,0 +1,62 @@
+%% ConnectaDona — Recursos sociales, ubicación y adjuntos (campos principales)
+%% Entre paréntesis, la política de borrado de cada relación. [DP] = dato personal.
+erDiagram
+  direction LR
+  organizations {
+    uuid id PK
+    varchar name UK "único sin acentos ni mayúsculas"
+  }
+  social_resources {
+    uuid id PK "UUID v4 generado en el servidor"
+    uuid organization_id FK "entidad propietaria"
+    varchar title "1-100"
+    varchar short_description "1-255"
+    text description "Markdown"
+    varchar type "TRAINING|ORIENTATION"
+    varchar modality "ONLINE|OFFLINE|HYBRID"
+    varchar status "DRAFT|PUBLISHED"
+    jsonb requirements "lista de textos"
+    jsonb documentation "lista de textos"
+    boolean irregular_administrative_admission
+    date registration_start_date
+    date last_registration_date "determina la vigencia"
+    varchar contact_name "[DP]"
+    varchar contact_email "[DP]"
+    varchar contact_phone "[DP]"
+    timestamptz published_at
+    timestamptz updated_at
+    bigint version "+1 en cada cambio"
+  }
+  resource_locations {
+    uuid id PK
+    uuid resource_id FK "único"
+    text formatted_address
+    varchar city
+    varchar province
+    float8 latitude "WGS 84"
+    float8 longitude "WGS 84"
+    geometry geom "Point 4326, generada"
+  }
+  resource_files {
+    uuid id PK
+    uuid resource_id FK
+    varchar storage_key UK "clave en el almacenamiento"
+    varchar content_type "PDF, JPEG, PNG, DOC, DOCX"
+    bigint size_bytes "hasta 10 MB; 5 por recurso"
+  }
+  resource_embeddings {
+    uuid resource_id PK,FK
+    text embedded_text "documento de búsqueda"
+    vector embedding "1536 dimensiones"
+    tsvector lexical_tsv "texto completo"
+    varchar intent_type "clasificación por IA"
+    jsonb audiences "clasificación por IA"
+    jsonb needs "clasificación por IA"
+    varchar model_name
+    smallint document_version
+  }
+
+  organizations ||--o{ social_resources : "publica (se rechaza)"
+  social_resources ||--o| resource_locations : "ubicación (cascada)"
+  social_resources ||--o{ resource_files : "adjuntos (cascada)"
+  social_resources ||--o| resource_embeddings : "índice (cascada)"

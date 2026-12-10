@@ -1,0 +1,23 @@
+---
+title: "Proceso de despliegue: preproducción automatizada y producción controlada por el equipo"
+---
+flowchart LR
+  classDef auto fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef man fill:#fff8e6,stroke:#c9a227,color:#2e2230
+
+  DEV["Rama dev<br/>cambios integrados<br/>con pull request"]:::man
+  T["Etiqueta de versión<br/>stage-vX.Y.Z (API)<br/>stage-vN (aplicación web)"]:::man
+  WF["Workflow de despliegue<br/>a preproducción"]:::auto
+  STG["Preproducción<br/>validación"]:::man
+  MAIN["Rama main"]:::man
+  PRE["Copia de seguridad de la base de datos<br/>y comprobación previa de esquema<br/>de solo lectura"]:::man
+  PROD["Despliegue a producción<br/>infraestructura declarada en Terraform"]:::man
+  MIG["Migraciones Flyway<br/>al arrancar la API"]:::auto
+
+  DEV --> T --> WF --> STG --> MAIN --> PRE --> PROD --> MIG
+
+  subgraph LEY["Leyenda"]
+    direction LR
+    K1["automatizado"]:::auto
+    K2["manual, a cargo del equipo"]:::man
+  end

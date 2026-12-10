@@ -1,0 +1,36 @@
+{% extends "main.html" %}
+
+{% block tabs %}
+  {{ super() }}
+  <section class="cd-hero" aria-labelledby="cd-hero-title">
+    <div class="md-grid cd-hero__inner">
+     <div class="cd-hero__main">
+      <p class="cd-hero__eyebrow">
+        <img src="{{ 'assets/branding/favicon.svg' | url }}" alt="" width="22" height="22">
+        ConnectaDona · Documentación técnica
+      </p>
+      <h1 id="cd-hero-title" class="cd-hero__title">Arquitectura, capacidades e interoperabilidad</h1>
+      <p class="cd-hero__lead">
+        ConnectaDona es una plataforma web especializada en la gestión colaborativa y el descubrimiento
+        de recursos sociales: una red de entidades describe sus formaciones, servicios de orientación y
+        otros recursos en un catálogo común, y sus profesionales encuentran el recurso adecuado para cada persona.
+      </p>
+      <p class="cd-hero__purpose">
+        Esta documentación presenta qué hace la plataforma, cómo está construida y qué datos e interfaces
+        ofrece, como base para una primera evaluación técnica y para explorar posibles integraciones.
+      </p>
+      <p class="cd-hero__actions">
+        <a class="md-button md-button--primary" href="{{ 'fichas/F01-vision-producto/' | url }}">Empezar por la visión del producto</a>
+        <a class="md-button" href="#explorar">Explorar la documentación</a>
+      </p>
+     </div>
+     <aside class="cd-hero__routes" id="recorridos-recomendados" aria-labelledby="cd-routes-title">
+      <h2 id="cd-routes-title">Recorridos recomendados</h2>
+      <p><strong>Dirección y responsables de producto</strong><br><a href="{{ 'fichas/F01-vision-producto/' | url }}">F01</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F02-capacidades-funcionales/' | url }}">F02</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F10-interoperabilidad/' | url }}">F10</a></p>
+      <p><strong>Arquitectos y desarrolladores</strong><br><a href="{{ 'fichas/F03-arquitectura-software/' | url }}">F03</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F04-arquitectura-datos/' | url }}">F04</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F05-api-contratos/' | url }}">F05</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F06-inteligencia-artificial/' | url }}">F06</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F10-interoperabilidad/' | url }}">F10</a></p>
+      <p><strong>Responsables de tecnología y operaciones</strong><br><a href="{{ 'fichas/F07-seguridad-privacidad/' | url }}">F07</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F08-quality-engineering/' | url }}">F08</a> <span aria-hidden="true">→</span> <a href="{{ 'fichas/F09-infraestructura-devops/' | url }}">F09</a></p>
+      <p class="cd-hero__routes-note">Cada ficha se puede leer de forma independiente.</p>
+     </aside>
+    </div>
+  </section>
+{% endblock %}

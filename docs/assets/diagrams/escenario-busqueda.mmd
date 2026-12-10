@@ -1,0 +1,13 @@
+---
+title: "Escenario 2 · Búsqueda inteligente integrada"
+---
+flowchart LR
+  classDef cd fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef tbd fill:#ffffff,stroke:#0f766e,stroke-width:2px,stroke-dasharray:6 4,color:#12302d
+  classDef ext fill:#f4f6f8,stroke:#9aa3ad,color:#2e2230
+
+  X["Aplicación de otro sistema<br/>describe una necesidad"]:::ext
+  I["Acceso para sistemas<br/>(por definir)"]:::tbd
+  S["<b>Búsqueda de ConnectaDona</b><br/>recuperación semántica<br/>filtros estructurados · área geográfica"]:::cd
+  X -.->|"consulta en lenguaje natural<br/>+ criterios"| I -.-> S
+  S -.->|"recursos ordenados por relevancia<br/>con enlace a su ficha"| X

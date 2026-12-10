@@ -1,0 +1,26 @@
+---
+title: "Cómo decide la API si una operación está permitida"
+---
+flowchart LR
+  classDef step fill:#f6eff6,stroke:#6b2a6a,stroke-width:2px,color:#2e2230
+  classDef ok fill:#e8f4f2,stroke:#0f766e,color:#12302d
+  classDef ko fill:#fdecec,stroke:#b42318,color:#2e2230
+
+  P(["Petición HTTPS<br/>Authorization: Bearer token"])
+  T{"<b>Autenticación</b><br/>¿ruta pública o<br/>token válido (firma y caducidad)?"}:::step
+  D{"<b>Declaración de acceso</b><br/>del endpoint"}:::step
+  A["<b>Actor</b><br/>cuenta y rol global (token)<br/>entidad y rol en ella (base de datos)"]:::step
+  G{"<b>Política de acceso</b><br/>acción · tipo de objeto<br/>entidad propietaria · estado"}:::step
+  OK["Se ejecuta el caso de uso"]:::ok
+  E401["401"]:::ko
+  E403["403"]:::ko
+  RJ["Rechazo<br/>(denegación por defecto)"]:::ko
+
+  P --> T
+  T -->|"no"| E401
+  T -->|"sí"| D
+  D -->|"sin declaración"| RJ
+  D -->|"pública o<br/>cualquier sesión"| OK
+  D -->|"permiso concreto"| A --> G
+  G -->|"permitido"| OK
+  G -->|"denegado"| E403

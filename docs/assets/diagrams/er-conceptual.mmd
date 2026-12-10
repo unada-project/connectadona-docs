@@ -1,0 +1,15 @@
+---
+title: "Modelo conceptual: entidades principales y cardinalidades"
+---
+erDiagram
+  ENTIDAD ||--o{ PERTENENCIA : "tiene en su equipo"
+  CUENTA ||--o| PERTENENCIA : "pertenece mediante"
+  ENTIDAD ||--o{ RECURSO : "es propietaria de"
+  RECURSO ||--o| UBICACION : "se ofrece en"
+  RECURSO ||--o{ ADJUNTO : "documenta con"
+  RECURSO ||--o| ENTRADA_INDICE : "se indexa en (si está publicado)"
+  CUENTA ||--o{ RECURSO_DE_INTERES : "marca"
+  RECURSO ||--o{ RECURSO_DE_INTERES : "es marcado en"
+  CUENTA ||--o{ CONVERSACION_GAIA : "inicia"
+  CONVERSACION_GAIA ||--o{ MENSAJE : "contiene"
+  CUENTA ||--o{ ENLACE_UN_SOLO_USO : "recibe"
