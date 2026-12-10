@@ -8,6 +8,7 @@
 #   probar       validación funcional con Playwright contra el sitio generado (requiere servir-sitio)
 #   capturas     capturas reales del portal en revision/capturas (requiere servir-sitio)
 #   imprimir     PDF de prueba de F03, F04 y F06 en revision/pdf (evidencia interna; requiere servir-sitio)
+#   diagramas    copia los bloques Mermaid de las fichas a sus .mmd, regenera los SVG que cambiaron y el manifiesto
 #   manifiesto   regenera el manifiesto SHA-256 del contenido (tras cambiar docs/)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -32,6 +33,9 @@ case "${1:-}" in
   probar)       node tests/validar-portal.mjs "${2:-http://127.0.0.1:8765}" ;;
   capturas)     node tests/capturas.mjs "${2:-http://127.0.0.1:8765}" ;;
   imprimir)     node tests/imprimir.mjs "${2:-http://127.0.0.1:8765}" ;;
+  diagramas)
+    $PY scripts/comprobar_mermaid.py --sincronizar --render --actualizar
+    $PY scripts/integridad.py generar ;;
   manifiesto)   $PY scripts/integridad.py generar ;;
-  *) sed -n '2,12p' "$0"; exit 1 ;;
+  *) sed -n '2,13p' "$0"; exit 1 ;;
 esac
