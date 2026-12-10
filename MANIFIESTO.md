@@ -2,7 +2,7 @@
 
 Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros fuente autorizados del portal (`docs/`) con su huella SHA-256; `manifiesto.sha256` contiene las huellas completas y `scripts/integridad.py verificar` las comprueba.
 
-**Total:** 97 ficheros, 10.92 MB.
+**Total:** 97 ficheros, 10.93 MB.
 
 ## anexos
 
@@ -98,7 +98,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
 | `docs/assets/javascripts/mermaid-tema.js` | 2.5 KB | `5ea5414e8452b38f` |
-| `docs/assets/javascripts/portal.js` | 6.2 KB | `a817e7ce2323da39` |
+| `docs/assets/javascripts/portal.js` | 8.0 KB | `7965dfd4ec4e05ad` |
 | `docs/assets/javascripts/vendor/LICENSE-mermaid.txt` | 1.1 KB | `ec9fb67dcb25eccc` |
 | `docs/assets/javascripts/vendor/mermaid.min.js` | 3488.9 KB | `581ed7d74bd9048d` |
 
@@ -118,7 +118,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
-| `docs/assets/stylesheets/portal.css` | 20.0 KB | `2b8b2211de4d5cd8` |
+| `docs/assets/stylesheets/portal.css` | 25.2 KB | `46bf320568ff62e6` |
 
 ## fichas
 
@@ -129,7 +129,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 | `docs/fichas/F03-arquitectura-software.md` | 19.3 KB | `e53bae9cfa9219bc` |
 | `docs/fichas/F04-arquitectura-datos.md` | 25.6 KB | `4c60bf7086b4e2f6` |
 | `docs/fichas/F05-api-contratos.md` | 16.9 KB | `7ebc3747abfd6a90` |
-| `docs/fichas/F06-inteligencia-artificial.md` | 22.2 KB | `09828d8e07b33d82` |
+| `docs/fichas/F06-inteligencia-artificial.md` | 22.2 KB | `89e59696bfebb3c7` |
 | `docs/fichas/F07-seguridad-privacidad.md` | 16.5 KB | `6ef065704cd3aa18` |
 | `docs/fichas/F08-quality-engineering.md` | 15.3 KB | `bc6181c958e1bc01` |
 | `docs/fichas/F09-infraestructura-devops.md` | 15.3 KB | `edbdf914b0df52c9` |

@@ -177,6 +177,7 @@ El catálogo publicado también se puede consultar con filtros SQL, sin IA ([fic
 El motor de búsqueda inteligente es una de las principales líneas de evolución tecnológica de ConnectaDona y un ámbito activo de investigación, desarrollo y mejora continua. Su desarrollo se centra en mejorar el descubrimiento de recursos sociales mediante estrategias de búsqueda vectorial e híbrida, que combinen relevancia semántica, coincidencia textual, criterios estructurados, taxonomías e información geográfica. Esta evolución incluye experimentar con distintas estrategias de recuperación, ranking y reranking, con una evaluación sistemática que permita medir y mejorar la calidad de los resultados.
 
 **Qué existe hoy de forma experimental.** El código incluye perfiles de ejecución **experimentales**, pensados para evaluación, que añaden capas a la recuperación semántica:
+
 - reformulación de la consulta y análisis de su intención con el modelo de lenguaje;
 - recuperación textual con el texto completo de PostgreSQL;
 - puntuación híbrida;
@@ -192,6 +193,7 @@ La aplicación no los usa: utiliza la recuperación semántica descrita arriba. 
 | **Evaluación y mejora continua** | Evaluar sistemáticamente la calidad de la recuperación; construir conjuntos de consultas y resultados de referencia; comparar estrategias de búsqueda; medir relevancia, precisión y rendimiento; identificar oportunidades de mejora |
 
 **Reutilización.** El motor se concibe como una capacidad transversal que proporciona servicios de recuperación de información:
+
 - al buscador de recursos sociales;
 - a las capacidades de recuperación de Gaia ([evolución de Gaia](#evolución-de-gaia));
 - a otros casos de uso de asistencia inteligente;
