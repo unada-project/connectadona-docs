@@ -143,10 +143,10 @@
     var root = document.querySelector(".md-content .md-typeset");
     if (!root) return;
     root.querySelectorAll("p.cd-caption").forEach(function (cap) {
-      if (cap.dataset.cdPrint) return;
+      if (cap.dataset.cdPrintCopy) return;
       var link = cap.querySelector('a[href$=".svg"]');
       if (!link || !/\/assets\/diagrams\//.test(link.getAttribute("href"))) return;
-      cap.dataset.cdPrint = "1";
+      cap.dataset.cdPrintCopy = "1";
       var fig = document.createElement("div");
       fig.className = "cd-print-diagram";
       fig.setAttribute("aria-hidden", "true");

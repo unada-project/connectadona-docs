@@ -148,6 +148,60 @@ for (const ruta of ["/", "/fichas/F04-arquitectura-datos/", "/fichas/F05-api-con
   await page.close();
 }
 
+// 8. Portada: captura de la aplicación, recorridos de lectura y evolución
+{
+  const page = await nuevaPagina();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const p = await page.evaluate(() => {
+    const im = document.querySelector(".cd-hero__shot img");
+    return {
+      captura: !!im && im.complete && im.naturalWidth > 0 && !!im.alt,
+      recorridos: document.querySelectorAll("#recorridos-recomendados ~ .cd-routes p.cd-route, .cd-routes p.cd-route").length,
+      evolucion: document.querySelectorAll(".cd-evolution > div").length,
+      gaiaMulticaso: /casos de uso/.test(document.querySelector(".cd-evolution")?.textContent || ""),
+      impresion: document.querySelectorAll("[data-cd-print]").length,
+    };
+  });
+  ok("Portada: captura real de la aplicación cargada y con texto alternativo", p.captura);
+  ok("Portada: tres recorridos de lectura", p.recorridos === 3, p.recorridos);
+  ok("Portada: líneas de evolución de búsqueda y Gaia (multicaso)", p.evolucion === 2 && p.gaiaMulticaso);
+  ok("Portada: sin acción de impresión", p.impresion === 0, p.impresion);
+  await page.close();
+}
+
+// 9. Impresión: acción en fichas y anexos, diálogo nativo tras cargar los diagramas, y estilos de papel
+for (const ruta of PAGINAS.filter((r) => r !== "/")) {
+  const page = await nuevaPagina();
+  await page.addInitScript(() => { window.__impresiones = 0; window.print = () => { window.__impresiones++; }; });
+  await page.goto(BASE + ruta, { waitUntil: "networkidle" });
+  await page.waitForTimeout(1000);
+  const boton = page.locator("[data-cd-print]");
+  ok(`${ruta} acción «Imprimir / Guardar PDF» con etiqueta accesible`, (await boton.count()) === 1 && /imprimir/i.test((await boton.getAttribute("aria-label")) || ""));
+  const pantalla = await page.evaluate(() => ({
+    copias: [...document.querySelectorAll(".cd-print-diagram, .cd-print-brand")].filter((e) => getComputedStyle(e).display !== "none").length,
+  }));
+  ok(`${ruta} copias de impresión ocultas en pantalla`, pantalla.copias === 0, pantalla.copias);
+  await boton.click();
+  await page.waitForFunction(() => window.__impresiones > 0, null, { timeout: 6000 }).catch(() => {});
+  ok(`${ruta} la acción abre el diálogo de impresión del navegador`, (await page.evaluate(() => window.__impresiones)) === 1);
+  await page.emulateMedia({ media: "print" });
+  const papel = await page.evaluate(() => {
+    const visible = (sel) => [...document.querySelectorAll(sel)].filter((e) => getComputedStyle(e).display !== "none").length;
+    const figuras = document.querySelectorAll('p.cd-caption a[href*="/assets/diagrams/"]').length;
+    const imgs = [...document.querySelectorAll(".cd-print-diagram img")];
+    return {
+      navegacion: visible(".md-header, .md-tabs, .md-sidebar, .md-footer, .md-search, .cd-figure-tools, [data-cd-print], .md-top"),
+      mermaid: visible(".mermaid"),
+      figuras, diagramas: imgs.filter((i) => i.complete && i.naturalWidth > 0 && getComputedStyle(i.parentElement).display !== "none").length,
+      marca: visible(".cd-print-brand"),
+    };
+  });
+  ok(`${ruta} impresión sin navegación, buscador ni controles`, papel.navegacion === 0, papel.navegacion);
+  ok(`${ruta} impresión con los diagramas completos (${papel.figuras})`, papel.mermaid === 0 && papel.diagramas === papel.figuras, `${papel.diagramas}/${papel.figuras}, mermaid visibles ${papel.mermaid}`);
+  ok(`${ruta} impresión con la identidad de ConnectaDona`, papel.marca === 1);
+  await page.close();
+}
+
 await browser.close();
 const fallos = resultados.filter((r) => !r.ok);
 fs.mkdirSync(new URL("../revision/", import.meta.url), { recursive: true });
