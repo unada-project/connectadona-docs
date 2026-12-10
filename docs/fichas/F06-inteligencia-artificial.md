@@ -79,6 +79,18 @@ flowchart LR
 
 El motor de búsqueda permite encontrar recursos describiendo una necesidad con palabras propias. Funciona en dos momentos: al publicar un recurso, que se indexa, y al buscar, que se compara con el índice.
 
+Es uno de los componentes tecnológicos centrales de ConnectaDona y una capacidad transversal de la plataforma. En la versión de referencia la usan el buscador de recursos de la aplicación y la herramienta de búsqueda de Gaia.
+
+| Capacidad actual | Implementación en la versión de referencia |
+|---|---|
+| Generación de *embeddings* | Un vector por recurso publicado, calculado a partir de su documento de búsqueda, y otro por cada consulta |
+| Búsqueda vectorial | Similitud de coseno con pgvector sobre un índice HNSW |
+| Recuperación semántica | La consulta en lenguaje natural se compara por significado con los recursos publicados y vigentes |
+| Filtrado estructurado | Tipo, modalidad, ciudad y provincia, entidad y admisión en situación administrativa irregular |
+| Búsqueda geográfica | Filtro por un rectángulo del mapa con PostGIS |
+| Clasificación y taxonomías | Tipo y modalidad con valores cerrados, usados como filtros. La clasificación derivada por IA (intención, públicos, necesidades y temas) acompaña a cada resultado; no interviene en el filtrado ni en el orden |
+| Almacenamiento | PostgreSQL con pgvector y PostGIS: el índice de búsqueda vive en la misma base de datos que el catálogo ([ficha F04](F04-arquitectura-datos.md#representaciones-vectoriales)) |
+
 ### Embeddings e indexación
 
 Cada recurso publicado se representa con un vector (*embedding*) que resume su contenido. El vector se calcula al publicar, de forma asíncrona, a partir de un **documento de búsqueda** que combina:
@@ -162,9 +174,32 @@ El catálogo publicado también se puede consultar con filtros SQL, sin IA ([fic
 
 ### Línea de desarrollo
 
-El motor de búsqueda de ConnectaDona constituye una línea activa de desarrollo orientada a mejorar la recuperación de recursos, combinando estrategias de búsqueda vectorial e híbrida con criterios textuales, estructurados y geográficos. El trabajo se centra en mejorar la relevancia de los resultados, optimizar el ranking y evaluar sistemáticamente la calidad de la recuperación.
+El motor de búsqueda inteligente es una de las principales líneas de evolución tecnológica de ConnectaDona y un ámbito activo de investigación, desarrollo y mejora continua. Su desarrollo se centra en mejorar el descubrimiento de recursos sociales mediante estrategias de búsqueda vectorial e híbrida, que combinen relevancia semántica, coincidencia textual, criterios estructurados, taxonomías e información geográfica. Esta evolución incluye experimentar con distintas estrategias de recuperación, ranking y reranking, con una evaluación sistemática que permita medir y mejorar la calidad de los resultados.
 
-La búsqueda híbrida (semántica y de texto completo de PostgreSQL) existe en el código como configuración **experimental** para evaluación; la aplicación usa la recuperación semántica descrita arriba. El repositorio incluye baterías de consultas en catalán y castellano y el cálculo de métricas de relevancia (precision@k, MRR, top-1), que se ejecutan manualmente.
+**Qué existe hoy de forma experimental.** El código incluye perfiles de ejecución **experimentales**, pensados para evaluación, que añaden capas a la recuperación semántica:
+- reformulación de la consulta y análisis de su intención con el modelo de lenguaje;
+- recuperación textual con el texto completo de PostgreSQL;
+- puntuación híbrida;
+- dos etapas de reordenación.
+
+La aplicación no los usa: utiliza la recuperación semántica descrita arriba. El repositorio incluye también baterías de consultas en catalán y castellano y el cálculo de métricas de relevancia (precision@k, MRR, top-1), que se ejecutan manualmente.
+
+| Ámbito | Líneas de trabajo |
+|---|---|
+| **Búsqueda vectorial y semántica** | Mejorar las representaciones vectoriales de los recursos; optimizar la recuperación semántica; evaluar distintas estrategias de *embeddings*; comprender mejor las consultas en lenguaje natural |
+| **Búsqueda híbrida** | Combinar la recuperación semántica y la textual; integrar criterios estructurados; aprovechar taxonomías y clasificaciones; incorporar criterios geográficos a la relevancia; combinar distintas señales de relevancia |
+| **Ranking y relevancia** | Optimizar el orden de los resultados; evaluar estrategias de ranking y reranking; adaptar los resultados a las características de cada consulta; mejorar la precisión en el descubrimiento de recursos |
+| **Evaluación y mejora continua** | Evaluar sistemáticamente la calidad de la recuperación; construir conjuntos de consultas y resultados de referencia; comparar estrategias de búsqueda; medir relevancia, precisión y rendimiento; identificar oportunidades de mejora |
+
+**Reutilización.** El motor se concibe como una capacidad transversal que proporciona servicios de recuperación de información:
+- al buscador de recursos sociales;
+- a las capacidades de recuperación de Gaia ([evolución de Gaia](#evolución-de-gaia));
+- a otros casos de uso de asistencia inteligente;
+- a futuras integraciones con otros sistemas.
+
+Hoy lo usan el buscador y Gaia. Los nuevos casos de asistencia y las integraciones externas son posibilidades que no están implementadas ([ficha F10](F10-interoperabilidad.md#escenario-2--búsqueda-inteligente-integrada)).
+
+Estas líneas marcan una dirección de trabajo, no algoritmos ni estrategias decididas. Ninguna forma parte del comportamiento de la versión de referencia mientras no se incorpore a la aplicación.
 
 <!-- diagrama: busqueda-evolucion -->
 ```mermaid

@@ -100,7 +100,7 @@ Dos capacidades son líneas activas de desarrollo. La documentación describe su
 <div class="cd-evolution" markdown>
 
 <div markdown>
-**Motor de búsqueda vectorial e híbrida.** Constituye una línea activa de desarrollo orientada a mejorar la recuperación de recursos, combinando estrategias de búsqueda vectorial e híbrida con criterios textuales, estructurados y geográficos. Hoy la aplicación usa la recuperación semántica; la búsqueda híbrida es experimental. [Ver F06](fichas/F06-inteligencia-artificial.md#motor-de-búsqueda-inteligente)
+**Motor de búsqueda inteligente.** Es una de las principales líneas de evolución tecnológica. Trabaja en estrategias de búsqueda vectorial e híbrida, que combinan relevancia semántica, coincidencia textual, criterios estructurados, taxonomías e información geográfica, y en la evaluación sistemática de los resultados. Se concibe como una capacidad transversal al servicio del buscador, de Gaia y de futuras integraciones. Hoy la aplicación usa la recuperación semántica con filtros; la búsqueda híbrida es experimental. [Ver F06](fichas/F06-inteligencia-artificial.md#motor-de-búsqueda-inteligente)
 </div>
 
 <div markdown>

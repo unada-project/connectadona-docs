@@ -129,7 +129,7 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 | `docs/fichas/F03-arquitectura-software.md` | 19.3 KB | `86d42bde6982a673` |
 | `docs/fichas/F04-arquitectura-datos.md` | 25.6 KB | `4c60bf7086b4e2f6` |
 | `docs/fichas/F05-api-contratos.md` | 16.9 KB | `7ebc3747abfd6a90` |
-| `docs/fichas/F06-inteligencia-artificial.md` | 18.6 KB | `a7d5183363165ebd` |
+| `docs/fichas/F06-inteligencia-artificial.md` | 22.2 KB | `09828d8e07b33d82` |
 | `docs/fichas/F07-seguridad-privacidad.md` | 16.5 KB | `6ef065704cd3aa18` |
 | `docs/fichas/F08-quality-engineering.md` | 15.3 KB | `bc6181c958e1bc01` |
 | `docs/fichas/F09-infraestructura-devops.md` | 15.3 KB | `edbdf914b0df52c9` |
@@ -139,4 +139,4 @@ Generado el 2026-12-10 con `scripts/integridad.py generar`. Lista los ficheros f
 
 | Fichero | Tamaño | SHA-256 (inicio) |
 |---|---|---|
-| `docs/index.md` | 5.4 KB | `9b1ab9d5da55b2b1` |
+| `docs/index.md` | 5.6 KB | `8733de428a194288` |
