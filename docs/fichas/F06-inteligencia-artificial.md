@@ -308,7 +308,25 @@ sequenceDiagram
 
 Gaia no gestiona casos ni guarda expedientes; la decisión final es siempre de la profesional.
 
-**Línea de desarrollo.** Gaia constituye una línea activa de desarrollo orientada a mejorar la comprensión de las necesidades de las personas usuarias, la gestión del contexto conversacional y la relevancia de las recomendaciones. Su evolución contempla nuevas estrategias de orquestación, recuperación contextual de información y evaluación sistemática de las respuestas. Mientras dure la beta, el formato de las respuestas puede cambiar.
+### Evolución de Gaia
+
+En la versión de referencia, Gaia resuelve un único caso de uso: orientar a una profesional desde la descripción de un caso hasta los recursos del catálogo. Su evolución no se limita a mejorar ese chat ni a ofrecer otra forma de usar el buscador. La orienta hacia una **capa de asistencia inteligente transversal** a ConnectaDona, capaz de adaptar su comportamiento a distintas necesidades, contextos, perfiles de usuario y casos de uso.
+
+Las líneas siguientes están en evolución activa. La segunda columna describe solo lo que hace hoy la versión de referencia; nada de la primera columna forma parte todavía de su comportamiento.
+
+| Línea de evolución | Punto de partida en la versión de referencia |
+|---|---|
+| Comprensión contextual de necesidades y objetivos | Las instrucciones piden conversar primero y hacer como máximo una pregunta por turno, para ordenar el caso antes de proponer recursos |
+| Capacidades conversacionales | Respuestas en Markdown y en *streaming*, en catalán, con preguntas ofrecidas como respuestas rápidas |
+| Gestión del contexto, el estado y la memoria | Ventana con los últimos 20 mensajes de cada conversación, que pertenece a una profesional y caduca a los 30 días |
+| Arquitectura para múltiples casos de uso | Un único caso de uso, con unas instrucciones y un conjunto de herramientas fijos |
+| Orquestación de herramientas y capacidades especializadas | Dos herramientas de solo lectura sobre el catálogo; el modelo decide en cada turno si las usa |
+| Recuperación contextual de información | Recuperación sobre los recursos publicados y vigentes, a partir de la consulta que formula el modelo |
+| Búsqueda vectorial e híbrida | La herramienta de búsqueda usa la recuperación semántica, sin filtros. La búsqueda híbrida es experimental en el [motor de búsqueda](#línea-de-desarrollo) |
+| Relevancia de las recomendaciones | Solo se recomiendan recursos encontrados en el catálogo, con enlace a su ficha y el motivo por el que encajan |
+| Evaluación sistemática de respuestas y comportamiento | Las pruebas automáticas verifican el flujo con un modelo simulado; la calidad de las respuestas del modelo real no forma parte de esas pruebas |
+
+Estas líneas marcan una dirección de trabajo, no una arquitectura futura decidida ni un compromiso de funcionalidades concretas. Mientras dure la beta, el comportamiento y el formato de las respuestas pueden cambiar.
 
 ## Dependencias y datos enviados al proveedor
 

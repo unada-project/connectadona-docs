@@ -104,7 +104,7 @@ Dos capacidades son líneas activas de desarrollo. La documentación describe su
 </div>
 
 <div markdown>
-**Asistente Gaia.** Disponible en beta, constituye una línea activa de desarrollo orientada a mejorar la comprensión de las necesidades de las personas usuarias, la gestión del contexto conversacional y la relevancia de las recomendaciones. [Ver F06](fichas/F06-inteligencia-artificial.md#gaia)
+**Asistente Gaia.** Disponible en beta como asistente conversacional para orientar casos hacia recursos del catálogo. Su evolución lo orienta hacia una capa de asistencia inteligente transversal a la plataforma, capaz de adaptarse a distintas necesidades, contextos, perfiles y casos de uso. [Ver F06](fichas/F06-inteligencia-artificial.md#evolución-de-gaia)
 </div>
 
 </div>
